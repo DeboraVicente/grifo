@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, LayoutGrid, TableProperties } from 'lucide-react'
 import { useAuthContext } from '../lib/AuthContext'
 import { useReceitas } from '../hooks/useReceitas'
-import ReceitaForm from '../components/relatorios/ReceitaForm'
+import ReceitaForm, { type OpcoesSalvarReceita } from '../components/relatorios/ReceitaForm'
 import TabelaReceitas from '../components/receitas/TabelaReceitas'
 import ReceitaCard from '../components/receitas/ReceitaCard'
 import Modal from '../components/ui/Modal'
 import { useEhMobile } from '../lib/mobile'
-import { filtrarReceitas, fmtBRL, linhasDoMes, resumoReceitas, type FiltroReceita } from '../lib/receitas'
+import { filtrarReceitas, fmtBRL, fmtMesCurto, historicoDaReceita, linhasDoMes, mesDe, resumoReceitas, type FiltroReceita } from '../lib/receitas'
 import type { Receita, InfoFamilia } from '../types'
 import type { ReceitaForm as ReceitaFormType } from '../hooks/useReceitas'
 
@@ -33,7 +33,7 @@ export default function ReceitasPage({ familiaId, meuUid, temFamilia = false, fa
   const { user } = useAuthContext()
   const myUid = meuUid ?? user?.uid
   const membros = familia?.membros.map((m) => m.uid) ?? []
-  const { receitas, loading, criar, editar, remover } = useReceitas(familiaId ?? myUid, myUid, membros, familia?.ownerUid)
+  const { receitas, loading, criar, editar, reajustar, remover } = useReceitas(familiaId ?? myUid, myUid, membros, familia?.ownerUid)
 
   const hoje = new Date()
   const [mes, setMes] = useState(hoje.getMonth())
@@ -54,13 +54,19 @@ export default function ReceitasPage({ familiaId, meuUid, temFamilia = false, fa
   const linhas = useMemo(() => filtrarReceitas(linhasMes, aba), [linhasMes, aba])
   const resumo = resumoReceitas(linhasMes)
 
-  const handleSalvar = async (form: ReceitaFormType) => {
-    if (modal?.item) await editar(modal.item.id, form)
+  const handleSalvar = async (form: ReceitaFormType, opcoes?: OpcoesSalvarReceita) => {
+    if (modal?.item && opcoes?.aPartirDe) await reajustar(modal.item.id, form, opcoes.aPartirDe)
+    else if (modal?.item) await editar(modal.item.id, form)
     else await criar(form)
     setModal(null)
   }
   const handleRemover = async (r: Receita) => {
-    if (!confirm(`Remover a receita "${r.nome}"?`)) return
+    // Reajuste: excluir só este valor faz o anterior voltar a valer
+    const serie = historicoDaReceita(r, receitas)
+    const pergunta = serie.length > 1 && serie[0].id !== r.id
+      ? `Excluir o valor de ${fmtBRL(r.valor)} (desde ${fmtMesCurto(mesDe(r.data))}) de "${r.nome}"? O valor anterior volta a valer nesses meses.`
+      : `Remover a receita "${r.nome}"?`
+    if (!confirm(pergunta)) return
     await remover(r.id)
   }
 
@@ -120,7 +126,7 @@ export default function ReceitasPage({ familiaId, meuUid, temFamilia = false, fa
           <button className="btn-criar-vazio" onClick={() => setModal({})}>Adicionar receita</button>
         </div>
       ) : modoVisual === 'tabela' ? (
-        <TabelaReceitas linhas={linhas} onEditar={(r) => setModal({ item: r })} onRemover={handleRemover} />
+        <TabelaReceitas linhas={linhas} todas={receitas} onEditar={(r) => setModal({ item: r })} onRemover={handleRemover} />
       ) : (
         <div className="rp-cards">
           {linhas.map(({ receita, dataNoMes }) => (
@@ -132,7 +138,7 @@ export default function ReceitasPage({ familiaId, meuUid, temFamilia = false, fa
 
       {modal && (
         <Modal titulo={modal.item ? 'Editar receita' : 'Nova receita'} onFechar={() => setModal(null)}>
-          <ReceitaForm inicial={modal.item} onSalvar={handleSalvar} onCancelar={() => setModal(null)} emFamilia={temFamilia} />
+          <ReceitaForm inicial={modal.item} mesSugerido={`${ano}-${String(mes + 1).padStart(2, '0')}`} onSalvar={handleSalvar} onCancelar={() => setModal(null)} emFamilia={temFamilia} />
         </Modal>
       )}
 

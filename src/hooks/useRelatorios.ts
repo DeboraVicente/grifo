@@ -16,7 +16,12 @@ export function receitasDoMes(receitas: Receita[], mes: number, ano: number): Re
   return receitas.filter((r) => {
     const d = new Date(r.data + 'T12:00:00')
     const inicio = d.getFullYear() * 12 + d.getMonth()
-    if (r.recorrente) return alvo >= inicio
+    if (r.recorrente) {
+      if (alvo < inicio) return false
+      if (!r.fimMes) return true
+      const [fa, fm] = r.fimMes.split('-').map(Number)
+      return alvo <= fa * 12 + (fm - 1)
+    }
     return alvo === inicio
   })
 }

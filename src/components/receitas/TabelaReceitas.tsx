@@ -1,19 +1,26 @@
 import { Pencil, Trash2, Repeat } from 'lucide-react'
 import type { Receita } from '../../types'
-import { CATEGORIA_RECEITA_LABEL, fmtBRL, fmtDiaMes, resumoReceitas, type LinhaReceita } from '../../lib/receitas'
+import { CATEGORIA_RECEITA_LABEL, descreverHistorico, fmtBRL, fmtDiaMes, historicoDaReceita, resumoReceitas, type LinhaReceita } from '../../lib/receitas'
 import IconeReceita from './IconeReceita'
 import ListaMobile, { ResumoMobile } from '../ui/ListaMobile'
 import { useEhMobile, rotuloDia, agruparPorDia } from '../../lib/mobile'
 
 interface Props {
   linhas: LinhaReceita[]
+  /** Todas as receitas (para mostrar os valores anteriores de uma recorrente) */
+  todas?: Receita[]
   onEditar: (r: Receita) => void
   onRemover: (r: Receita) => void
 }
 
 /** Receitas do mês em tabela (mesmo visual da tabela de despesas). */
-export default function TabelaReceitas({ linhas, onEditar, onRemover }: Props) {
+export default function TabelaReceitas({ linhas, todas = [], onEditar, onRemover }: Props) {
   const resumo = resumoReceitas(linhas)
+  /** Histórico só quando a receita já teve outro valor */
+  const historico = (r: Receita) => {
+    const serie = historicoDaReceita(r, todas)
+    return serie.length > 1 ? descreverHistorico(serie) : null
+  }
   const ehMobile = useEhMobile()
 
   if (ehMobile) {
@@ -44,6 +51,7 @@ export default function TabelaReceitas({ linhas, onEditar, onRemover }: Props) {
                 { label: 'Data', valor: fmtDiaMes(dataNoMes) },
                 { label: 'Categoria', valor: CATEGORIA_RECEITA_LABEL[r.categoria] ?? r.categoria },
                 { label: 'Tipo', valor: r.recorrente ? 'Recorrente' : 'Avulsa' },
+                ...(historico(r) ? [{ label: 'Valores', valor: historico(r)! }] : []),
               ],
               acoes: [
                 { label: 'Editar', icone: <Pencil size={16} />, tom: 'neutra', onClick: () => onEditar(r) },
@@ -77,7 +85,10 @@ export default function TabelaReceitas({ linhas, onEditar, onRemover }: Props) {
                 <td>
                   <div className="tr-desc">
                     <span className="tr-icone"><IconeReceita categoria={r.categoria} size={16} /></span>
-                    <span className="tr-nome">{r.nome}</span>
+                    <span className="tr-nome-info">
+                      <span className="tr-nome">{r.nome}</span>
+                      {historico(r) && <span className="tr-historico">{historico(r)}</span>}
+                    </span>
                   </div>
                 </td>
                 <td className="tr-col-cat">{CATEGORIA_RECEITA_LABEL[r.categoria] ?? r.categoria}</td>
@@ -124,6 +135,8 @@ export default function TabelaReceitas({ linhas, onEditar, onRemover }: Props) {
         .tr-tabela .tr-col-valor { text-align: right; }
         .tr-desc { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
         .tr-icone { width: 32px; height: 32px; background: rgba(39,174,96,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .tr-nome-info { display: flex; flex-direction: column; min-width: 0; }
+        .tr-historico { font-size: 0.72rem; color: #95A5A6; }
         .tr-nome { font-weight: 600; color: #2D3436; font-size: 0.88rem; }
         .tr-data { white-space: nowrap; }
         .tr-valor { font-weight: 700; color: #27AE60; white-space: nowrap; font-variant-numeric: tabular-nums; }

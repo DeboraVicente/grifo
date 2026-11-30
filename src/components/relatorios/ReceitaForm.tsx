@@ -2,10 +2,16 @@ import { useState } from 'react'
 import { Lock } from 'lucide-react'
 import type { Receita, CategoriaReceita } from '../../types'
 import type { ReceitaForm as ReceitaFormType } from '../../hooks/useReceitas'
+import { fmtBRL, fmtMesCurto, mesDe, mesAnterior as mesAnteriorDe } from '../../lib/receitas'
+
+/** Recorrente com valor novo: a partir de que mês ("AAAA-MM"); sem isso muda todos os meses */
+export interface OpcoesSalvarReceita { aPartirDe?: string }
 
 interface Props {
   inicial?: Receita
-  onSalvar: (form: ReceitaFormType) => void
+  /** Mês sugerido para o novo valor de uma recorrente ("AAAA-MM", normalmente o mês aberto na tela) */
+  mesSugerido?: string
+  onSalvar: (form: ReceitaFormType, opcoes?: OpcoesSalvarReceita) => void
   onCancelar: () => void
   /** Mostra o aviso de privacidade (quando há família) */
   emFamilia?: boolean
@@ -18,7 +24,7 @@ const CATEGORIAS: { value: CategoriaReceita; label: string }[] = [
   { value: 'outros', label: 'Outros' },
 ]
 
-export default function ReceitaForm({ inicial, onSalvar, onCancelar, emFamilia }: Props) {
+export default function ReceitaForm({ inicial, mesSugerido, onSalvar, onCancelar, emFamilia }: Props) {
   const hoje = new Date().toISOString().split('T')[0]
   const [form, setForm] = useState<ReceitaFormType>({
     nome: inicial?.nome ?? '',
@@ -29,6 +35,17 @@ export default function ReceitaForm({ inicial, onSalvar, onCancelar, emFamilia }
   })
   const [salvando, setSalvando] = useState(false)
 
+  // Recorrente que já existe e mudou de valor: vale a partir de quando?
+  const inicioMes = inicial ? mesDe(inicial.data) : ''
+  const mudouValor = !!inicial?.recorrente && form.recorrente && Math.abs(form.valor - inicial.valor) > 0.004
+  const [modoValor, setModoValor] = useState<'aPartir' | 'todos'>('aPartir')
+  const sugestao = mesSugerido && mesSugerido > inicioMes ? mesSugerido : (() => {
+    const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+  })()
+  const [aPartirDe, setAPartirDe] = useState(sugestao > inicioMes ? sugestao : '')
+  // Só dá para separar o passado se o novo valor começar depois do primeiro mês
+  const podeAPartir = mudouValor && !!aPartirDe && aPartirDe > inicioMes
+
   const set = (campo: keyof ReceitaFormType, valor: unknown) =>
     setForm((f) => ({ ...f, [campo]: valor }))
 
@@ -36,7 +53,7 @@ export default function ReceitaForm({ inicial, onSalvar, onCancelar, emFamilia }
     e.preventDefault()
     if (!form.nome.trim() || form.valor <= 0) return
     setSalvando(true)
-    await onSalvar(form)
+    await onSalvar(form, mudouValor && modoValor === 'aPartir' && podeAPartir ? { aPartirDe } : undefined)
     setSalvando(false)
   }
 
@@ -97,6 +114,32 @@ export default function ReceitaForm({ inicial, onSalvar, onCancelar, emFamilia }
         <span>Receita recorrente (aparece em todos os meses)</span>
       </label>
 
+      {mudouValor && (
+        <div className="rf-reajuste" role="radiogroup" aria-label="Quando vale o novo valor">
+          <span className="rf-reajuste-titulo">O valor mudou de {fmtBRL(inicial!.valor)} para {fmtBRL(form.valor)}</span>
+          <label className={`rf-opcao ${modoValor === 'aPartir' ? 'on' : ''}`}>
+            <input type="radio" name="modoValor" checked={modoValor === 'aPartir'} onChange={() => setModoValor('aPartir')} />
+            <span>
+              <strong>Novo valor a partir de</strong>
+              <input type="month" value={aPartirDe} min={inicioMes} onChange={(e) => { setAPartirDe(e.target.value); setModoValor('aPartir') }}
+                aria-label="Mês em que o novo valor começa" />
+              <small>
+                {podeAPartir
+                  ? `Até ${fmtMesCurto(mesAnteriorDe(aPartirDe))} continua ${fmtBRL(inicial!.valor)}. Ex.: aumento de salário.`
+                  : 'Escolha um mês depois do início da receita.'}
+              </small>
+            </span>
+          </label>
+          <label className={`rf-opcao ${modoValor === 'todos' ? 'on' : ''}`}>
+            <input type="radio" name="modoValor" checked={modoValor === 'todos'} onChange={() => setModoValor('todos')} />
+            <span>
+              <strong>Corrigir em todos os meses</strong>
+              <small>Para quando o valor foi digitado errado. Muda também os meses passados.</small>
+            </span>
+          </label>
+        </div>
+      )}
+
       <div className="rf-actions">
         <button type="button" className="rf-btn-cancel" onClick={onCancelar}>Cancelar</button>
         <button type="submit" className="rf-btn-save" disabled={salvando}>
@@ -117,6 +160,15 @@ export default function ReceitaForm({ inicial, onSalvar, onCancelar, emFamilia }
         .rf-check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: #636e72; cursor: pointer; margin-bottom: 1.5rem; }
         .rf-check input { width: 16px; height: 16px; accent-color: #C8A45A; }
         .rf-actions { display: flex; gap: 0.75rem; }
+        .rf-reajuste { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; background: #FFFDF7; border: 1px solid rgba(200,164,90,0.25); border-radius: 12px; padding: 0.85rem; }
+        .rf-reajuste-titulo { font-size: 0.8rem; font-weight: 700; color: #8A6A2B; }
+        .rf-opcao { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; background: #fff; border: 1px solid #F1F2F6; border-radius: 10px; padding: 0.65rem 0.75rem; }
+        .rf-opcao.on { border-color: #C8A45A; box-shadow: 0 0 0 3px rgba(200,164,90,0.08); }
+        .rf-opcao > input { margin-top: 3px; accent-color: #C8A45A; }
+        .rf-opcao > span { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 0; }
+        .rf-opcao strong { font-size: 0.85rem; color: #2D3436; }
+        .rf-opcao small { font-size: 0.75rem; color: #95A5A6; line-height: 1.4; }
+        .rf-opcao input[type="month"] { border: 1px solid #E0E0E0; border-radius: 8px; padding: 0.45rem 0.6rem; font-size: 0.9rem; color: #2D3436; background: #F8F9FA; font-family: inherit; max-width: 200px; }
         .rf-btn-cancel { flex: 1; padding: 0.75rem; border: 1px solid #E0E0E0; border-radius: 10px; background: #fff; color: #636e72; font-weight: 600; cursor: pointer; }
         .rf-btn-save { flex: 2; padding: 0.75rem; border: none; border-radius: 10px; background: #C8A45A; color: #fff; font-weight: 700; cursor: pointer; }
         .rf-btn-save:disabled { opacity: 0.6; cursor: not-allowed; }

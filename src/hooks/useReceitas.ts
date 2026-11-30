@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
 import {
   collection, query, where, onSnapshot, getDocs, writeBatch,
-  addDoc, updateDoc, deleteDoc, doc, serverTimestamp, Timestamp,
+  addDoc, updateDoc, deleteDoc, doc, serverTimestamp, Timestamp, deleteField,
   type Query, type DocumentData, type QueryDocumentSnapshot,
 } from 'firebase/firestore'
 import { db } from '../lib/firebase'
 import { chavePessoal } from '../lib/escopo'
 import { registrarErroLeitura } from '../lib/erros'
+import { mesAnterior, mesDe } from '../lib/receitas'
 import type { Receita, CategoriaReceita, Escopo } from '../types'
 
 export type ReceitaForm = {
@@ -153,7 +154,48 @@ export function useReceitas(familiaId: string | undefined, meuUid?: string, memb
     })
   }
 
-  const remover = async (id: string) => { await deleteDoc(doc(db, 'receitas', id)) }
+  /**
+   * Novo valor de uma receita recorrente a partir de um mês (ex.: aumento de salário).
+   * A receita atual passa a valer até o mês anterior e uma nova começa no mês escolhido,
+   * com o mesmo dia; os meses passados continuam com o valor antigo.
+   */
+  const reajustar = async (id: string, form: ReceitaForm, aPartirDe: string) => {
+    if (!familiaId || !meuUid) return
+    const atual = receitas.find((r) => r.id === id)
+    if (!atual) return
+    // A partir do mês de início (ou antes): não há passado a preservar, só corrige
+    if (aPartirDe <= mesDe(atual.data)) { await editar(id, form); return }
+    const [a, m] = aPartirDe.split('-').map(Number)
+    const dia = Math.min(Number(form.data.split('-')[2]) || 1, new Date(a, m, 0).getDate())
+    const serieId = atual.serieId ?? atual.id
+    const batch = writeBatch(db)
+    batch.update(doc(db, 'receitas', id), { fimMes: mesAnterior(aPartirDe), serieId, atualizadoEm: serverTimestamp() })
+    batch.set(doc(collection(db, 'receitas')), {
+      nome: form.nome, valor: form.valor, data: `${aPartirDe}-${String(dia).padStart(2, '0')}`,
+      categoria: form.categoria, recorrente: true, serieId,
+      // Se a atual já tinha fim, o novo valor vai até esse mesmo fim
+      ...(atual.fimMes ? { fimMes: atual.fimMes } : {}),
+      escopo: 'pessoal', userId: chavePessoal(meuUid), recebidoPor: meuUid, familiaId,
+      criadoEm: serverTimestamp(), atualizadoEm: serverTimestamp(),
+    })
+    await batch.commit()
+  }
 
-  return { receitas, receitasFamilia, loading, criar, editar, remover }
+  /**
+   * Exclui uma receita. Se for um reajuste (parte de uma série), o valor anterior
+   * volta a valer nos meses que este cobria.
+   */
+  const remover = async (id: string) => {
+    const r = receitas.find((x) => x.id === id)
+    const anterior = r?.serieId
+      ? receitas.find((x) => x.serieId === r.serieId && x.id !== r.id && x.fimMes === mesAnterior(mesDe(r.data)))
+      : undefined
+    if (!r || !anterior) { await deleteDoc(doc(db, 'receitas', id)); return }
+    const batch = writeBatch(db)
+    batch.delete(doc(db, 'receitas', id))
+    batch.update(doc(db, 'receitas', anterior.id), { fimMes: r.fimMes ?? deleteField(), atualizadoEm: serverTimestamp() })
+    await batch.commit()
+  }
+
+  return { receitas, receitasFamilia, loading, criar, editar, reajustar, remover }
 }

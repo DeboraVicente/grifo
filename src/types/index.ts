@@ -188,6 +188,10 @@ export interface Receita {
   data: string
   categoria: CategoriaReceita
   recorrente: boolean
+  /** Recorrente: último mês em que vale ("AAAA-MM"); sem isso vale para sempre */
+  fimMes?: string
+  /** Liga os valores de uma mesma receita ao longo do tempo (ex.: salário antes e depois do aumento) */
+  serieId?: string
   escopo?: Escopo
   /** uid de quem recebeu (receitas familiares; usado na divisão) */
   recebidoPor?: string
