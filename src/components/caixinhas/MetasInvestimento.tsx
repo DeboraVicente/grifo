@@ -1,6 +1,6 @@
 import { ArrowUp } from 'lucide-react'
 import type { Caixinha, InfoFamilia } from '../../types'
-import { aportesPorPessoa, criadorDaCaixinha, nomePessoa } from '../../lib/caixinhas'
+import { aportesPorPessoa, criadorDaCaixinha, minhaParteDoAporte, nomePessoa } from '../../lib/caixinhas'
 import CategoryIcon from '../ui/CategoryIcon'
 import ListaMobile, { ResumoMobile } from '../ui/ListaMobile'
 import { useEhMobile } from '../../lib/mobile'
@@ -15,6 +15,8 @@ interface Props {
   /** Família com mais de uma pessoa: mostra quem criou e quem aportou */
   familia?: InfoFamilia
   meuUid?: string
+  /** Caixinha da família: proporção da sua renda para dividir o aporte */
+  minhaFracao?: number
 }
 
 const fmt = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -32,7 +34,9 @@ function investidoNomes(caixinha: Caixinha, ano: number, mes: number): number {
 
 const hoje = new Date()
 
-export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar, onAbrir, familia, meuUid }: Props) {
+export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar, onAbrir, familia, meuUid, minhaFracao }: Props) {
+  /** Na família, a sua parte do aporte mensal (dividido pela renda) */
+  const suaParte = (c: Caixinha) => c.escopo !== 'pessoal' && minhaFracao !== undefined ? minhaParteDoAporte(c, minhaFracao) : null
   const mostrarAutor = (familia?.membros.length ?? 0) > 1
   const criador = (c: Caixinha) => mostrarAutor ? nomePessoa(criadorDaCaixinha(c, familia), familia, meuUid) : null
   /** "Você R$ 100 · Ana R$ 50" — só os aportes com autor registrado */
@@ -70,6 +74,7 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar, on
                 titulo: c.nome,
                 detalhes: [
                   `${fmt(investido)} de ${fmt(c.metaMensal!)} no mês`,
+                  suaParte(c) !== null && `sua parte ${fmt(suaParte(c)!)}`,
                   quemAportou(c).map((a) => `${a.nome} ${fmt(a.valor)}`).join(', ') || null,
                 ],
                 status: <span className={`badge-status ${aportou ? 'aportou' : 'nao-aportou'}`}>{aportou ? 'Aportou' : 'Não aportou'}</span>,
@@ -148,6 +153,7 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar, on
                     </td>
                     <td className="col-num aporte">
                       {fmt(c.metaMensal!)}
+                      {suaParte(c) !== null && <span className="aporte-autor">sua parte {fmt(suaParte(c)!)}</span>}
                     </td>
                     <td className="col-num atual">
                       {investido > 0

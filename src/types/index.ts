@@ -211,6 +211,8 @@ export interface MovimentoPrevisto {
   valor: number
   data: string
   observacao?: string
+  /** uid de quem fez o movimento (movimentos antigos não têm) */
+  userId?: string
 }
 
 export interface GastoPrevisto {

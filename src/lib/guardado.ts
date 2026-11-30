@@ -1,4 +1,4 @@
-import type { Caixinha, GastoPrevisto } from '../types'
+import type { Caixinha, GastoPrevisto, MovimentoCaixinha, MovimentoPrevisto } from '../types'
 
 /*
  * Dinheiro guardado = saldo das caixinhas + o que está reservado nos gastos previstos.
@@ -172,72 +172,65 @@ export function calcGuardado(
   }
 }
 
-// ─── Projeção do guardado ────────────────────────────────────────────────────
+// ─── Guardado de uma pessoa (dentro de uma família) ──────────────────────────
 
-const chaveIso = (iso: string) => iso.slice(0, 7)
-const mesesEntre = (de: { mes: number; ano: number }, iso: string) => {
-  const [a, m] = iso.split('-').map(Number)
-  return (a - de.ano) * 12 + (m - 1 - de.mes)
-}
+interface MovGenerico { id: string; data: string; userId?: string; tipo: 'deposito' | 'retirada' | 'rendimento' | 'uso'; valor: number }
 
 /**
- * Guardado projetado no fim de cada um dos próximos meses (a partir do mês atual):
- *  - caixinha: soma a meta mensal (no mês atual, só o que falta depositar da meta),
- *    sem passar do valor da meta, se houver;
- *  - previsto: reserva por mês o que falta dividido pelos meses até a data; no mês da
- *    data o valor estimado é usado e a reserva recomeça para a próxima ocorrência.
+ * Só o que ESTA pessoa movimentou: depósitos dela somam, retiradas dela subtraem.
+ * Depósitos de outros membros, rendimentos e usos do pote não entram
+ * (são da família, não aportes dela). Movimentos antigos sem autor também não.
  */
-export function calcGuardadoProjetado(
-  caixinhas: Caixinha[],
-  previstos: GastoPrevisto[],
-  meses = 6,
-  hoje = new Date(),
-): number[] {
-  const lista: { mes: number; ano: number }[] = []
-  for (let i = 0; i < meses; i++) {
-    const d = new Date(hoje.getFullYear(), hoje.getMonth() + i, 1)
-    lista.push({ mes: d.getMonth(), ano: d.getFullYear() })
-  }
-  const totais = lista.map(() => 0)
-  const chaveAtual = chaveMes(hoje.getMonth(), hoje.getFullYear())
+function aportesDaPessoa(movs: MovGenerico[], uid: string): { data: string; id: string; delta: number }[] {
+  return [...movs]
+    .sort((a, b) => a.data.localeCompare(b.data))
+    .filter((m) => m.userId === uid && (m.tipo === 'deposito' || m.tipo === 'retirada'))
+    .map((m) => ({ data: m.data, id: m.id, delta: m.tipo === 'deposito' ? m.valor : -m.valor }))
+}
 
-  caixinhas.forEach((c) => {
-    let saldo = c.valorAtual ?? 0
-    const meta = c.metaMensal ?? 0
-    const depositadoAgora = (c.historico ?? [])
-      .filter((m) => m.tipo === 'entrada' && m.data.startsWith(chaveAtual))
-      .reduce((s, m) => s + m.valor, 0)
-    lista.forEach((_, i) => {
-      let dep = i === 0 ? Math.max(0, meta - depositadoAgora) : meta
-      if (c.valorMeta) dep = Math.min(dep, Math.max(0, c.valorMeta - saldo))
-      saldo += dep
-      totais[i] += saldo
-    })
+const doCaixinha = (m: MovimentoCaixinha): MovGenerico => ({
+  id: m.id, data: m.data, userId: m.userId, valor: m.valor,
+  tipo: m.tipo === 'entrada' ? 'deposito' : m.tipo === 'saida' ? 'retirada' : 'rendimento',
+})
+const doPrevisto = (m: MovimentoPrevisto): MovGenerico => ({
+  id: m.id, data: m.data, userId: m.userId, valor: Math.abs(m.valor),
+  tipo: m.tipo === 'uso' ? 'uso' : m.valor >= 0 ? 'deposito' : 'retirada',
+})
+const soma = (ds: { delta: number }[]) => Math.max(0, Math.round(ds.reduce((s, d) => s + d.delta, 0) * 100) / 100)
+
+/**
+ * Caixinhas e previstos vistos como "o que ESTA pessoa guardou", para a Evolução.
+ * Caixinhas pessoais ficam como estão; nas da família e nos previstos entram só os
+ * aportes (e retiradas) que ela mesma fez.
+ */
+export function guardadoDaPessoa(caixinhas: Caixinha[], previstos: GastoPrevisto[], uid: string) {
+  const caixas: Caixinha[] = caixinhas.map((c) => {
+    if (c.escopo === 'pessoal') return c
+    const ds = aportesDaPessoa((c.historico ?? []).map(doCaixinha), uid)
+    return {
+      ...c, valorAtual: soma(ds),
+      historico: ds.map((d) => ({ id: d.id, data: d.data, tipo: d.delta > 0 ? 'entrada' as const : 'saida' as const, valor: Math.abs(d.delta) })),
+    }
   })
-
-  previstos.forEach((g) => {
-    if (!g.proximaData || g.intervaloMeses < 1) return
-    let reservado = g.valorReservado ?? 0
-    let proxima = g.proximaData
-    lista.forEach((m, i) => {
-      const chave = chaveMes(m.mes, m.ano)
-      if (chave < chaveIso(proxima)) {
-        const falta = Math.max(0, g.valorEstimado - reservado)
-        const mesesAte = Math.max(1, mesesEntre(m, proxima))
-        reservado += Math.min(falta, falta / mesesAte)
-      } else {
-        // Mês da data (ou atrasado): o valor é usado e a próxima ocorrência é agendada
-        reservado = Math.max(0, reservado - g.valorEstimado)
-        while (chaveIso(proxima) <= chave) {
-          const [a, mm, d] = proxima.split('-').map(Number)
-          const alvo = new Date(a, mm - 1 + g.intervaloMeses, 1)
-          const ultimo = new Date(alvo.getFullYear(), alvo.getMonth() + 1, 0).getDate()
-          proxima = `${alvo.getFullYear()}-${String(alvo.getMonth() + 1).padStart(2, '0')}-${String(Math.min(d, ultimo)).padStart(2, '0')}`
-        }
-      }
-      totais[i] += reservado
-    })
+  const prevs: GastoPrevisto[] = previstos.map((g) => {
+    const ds = aportesDaPessoa((g.historico ?? []).map(doPrevisto), uid)
+    return {
+      ...g, valorReservado: soma(ds),
+      historico: ds.map((d) => ({ id: d.id, data: d.data, tipo: 'ajuste' as const, valor: d.delta })),
+    }
   })
+  return { caixinhas: caixas, previstos: prevs }
+}
 
-  return totais.map((v) => Math.round(v * 100) / 100)
+// ─── Guardado mês a mês ──────────────────────────────────────────────────────
+
+const arred = (v: number) => Math.round(v * 100) / 100
+
+/**
+ * Quanto foi guardado em cada um dos últimos `meses` (até mes/ano, do mais antigo ao
+ * mais novo): variação do saldo no mês = depósitos + rendimentos − retiradas/usos.
+ */
+export function guardadoPorMes(caixinhas: Caixinha[], previstos: GastoPrevisto[], mes: number, ano: number, meses: number): number[] {
+  const totais = calcGuardado(caixinhas, previstos, mes, ano, meses + 1).evolucao.map((p) => p.total)
+  return totais.slice(1).map((t, i) => arred(t - totais[i]))
 }

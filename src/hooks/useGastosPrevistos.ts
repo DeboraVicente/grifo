@@ -11,7 +11,11 @@ import type { GastoPrevisto, GastoPrevistoForm, MovimentoPrevisto } from '../typ
 const semUndefined = (o: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined))
 
-export function useGastosPrevistos(userId: string | undefined) {
+/**
+ * @param userId dono dos previstos (a família)
+ * @param meuUid quem está usando (fica registrado em cada reserva)
+ */
+export function useGastosPrevistos(userId: string | undefined, meuUid?: string) {
   const [previstos, setPrevistos] = useState<GastoPrevisto[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -46,7 +50,7 @@ export function useGastosPrevistos(userId: string | undefined) {
     if (!userId) return
     const inicial = form.valorJaReservado ?? 0
     const historico: MovimentoPrevisto[] = inicial > 0
-      ? [{ id: crypto.randomUUID(), tipo: 'ajuste', valor: inicial, data: hojeISO(), observacao: 'Valor já guardado' }]
+      ? [{ id: crypto.randomUUID(), tipo: 'ajuste', valor: inicial, data: hojeISO(), observacao: 'Valor já guardado', ...(meuUid ? { userId: meuUid } : {}) }]
       : []
     await addDoc(collection(db, 'gastosPrevistos'), semUndefined({
       nome: form.nome,
@@ -82,7 +86,7 @@ export function useGastosPrevistos(userId: string | undefined) {
     const g = previstos.find((p) => p.id === id)
     if (!g) return
     const mov: MovimentoPrevisto = semUndefined({
-      id: crypto.randomUUID(), tipo: valor >= 0 ? 'reserva' : 'ajuste', valor, data, observacao: observacao || undefined,
+      id: crypto.randomUUID(), tipo: valor >= 0 ? 'reserva' : 'ajuste', valor, data, observacao: observacao || undefined, userId: meuUid,
     }) as unknown as MovimentoPrevisto
     await updateDoc(doc(db, 'gastosPrevistos', id), {
       valorReservado: Math.max(0, g.valorReservado + valor),
@@ -100,7 +104,7 @@ export function useGastosPrevistos(userId: string | undefined) {
     if (!g) return
     const usado = Math.min(g.valorReservado, dados.valorReal)
     const mov: MovimentoPrevisto = {
-      id: crypto.randomUUID(), tipo: 'uso', valor: dados.valorReal, data: dados.data, observacao: 'Gasto realizado',
+      id: crypto.randomUUID(), tipo: 'uso', valor: dados.valorReal, data: dados.data, observacao: 'Gasto realizado', ...(meuUid ? { userId: meuUid } : {}),
     }
     await updateDoc(doc(db, 'gastosPrevistos', id), {
       valorReservado: Math.max(0, g.valorReservado - usado),

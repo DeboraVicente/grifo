@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import type { Caixinha, Despesa, GastoPrevisto, Receita } from '../../types'
-import { calcGuardado } from '../../lib/guardado'
+import { guardadoPorMes } from '../../lib/guardado'
 import { calcEvolucaoFinanceira, fmt } from '../../hooks/useRelatorios'
+import { CORES_SERIE as C } from '../../lib/coresRelatorio'
 
 interface Props {
   despesas: Despesa[]
@@ -26,7 +27,8 @@ export default function EvolucaoFinanceira({ despesas, receitas, userId, caixinh
   const dados = calcEvolucaoFinanceira(despesas, receitas, userId, periodo)
   const hoje = new Date()
   // Mesmos meses da evolução (do mais antigo até o atual)
-  const guardado = calcGuardado(caixinhas, previstos, hoje.getMonth(), hoje.getFullYear(), periodo).evolucao.map((p) => p.total)
+  // Quanto foi guardado em cada mês (variação do saldo), não o saldo acumulado
+  const guardado = guardadoPorMes(caixinhas, previstos, hoje.getMonth(), hoje.getFullYear(), periodo)
 
   const chartData = dados.map((d, i) => ({
     nome: d.label,
@@ -71,10 +73,10 @@ export default function EvolucaoFinanceira({ despesas, receitas, userId, caixinh
             <YAxis tick={{ fontSize: 11 }} tickFormatter={fmtEixo} width={70} />
             <Tooltip formatter={(v) => fmt(Number(v))} />
             <Legend />
-            <Line type="monotone" dataKey="Receitas" stroke="#2ECC71" strokeWidth={2} dot={{ r: 4 }} />
-            <Line type="monotone" dataKey="Despesas" stroke="#E74C3C" strokeWidth={2} dot={{ r: 4 }} />
-            <Line type="monotone" dataKey="Saldo" stroke="#C8A45A" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 4 }} />
-            <Line type="monotone" dataKey="Guardado" stroke="#3498DB" strokeWidth={2} dot={{ r: 4 }} />
+            <Line type="monotone" dataKey="Receitas" stroke={C.receitas.linha} strokeWidth={2} dot={{ r: 4, fill: C.receitas.linha }} />
+            <Line type="monotone" dataKey="Despesas" stroke={C.despesas.linha} strokeWidth={2} dot={{ r: 4, fill: C.despesas.linha }} />
+            <Line type="monotone" dataKey="Saldo" stroke={C.saldo.linha} strokeWidth={2} strokeDasharray="5 5" dot={{ r: 4, fill: C.saldo.linha }} />
+            <Line type="monotone" dataKey="Guardado" stroke={C.guardado.linha} strokeWidth={2} dot={{ r: 4, fill: C.guardado.linha }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -82,18 +84,19 @@ export default function EvolucaoFinanceira({ despesas, receitas, userId, caixinh
       <div className="evo-tabela">
         <div className="evo-header">
           <span>Mês</span>
-          <span>Receitas</span>
-          <span>Despesas</span>
-          <span>Saldo</span>
-          <span>Guardado</span>
+          <span className="serie-th"><i className="serie-ponto" style={{ background: C.receitas.linha }} />Receitas</span>
+          <span className="serie-th"><i className="serie-ponto" style={{ background: C.despesas.linha }} />Despesas</span>
+          <span className="serie-th"><i className="serie-ponto" style={{ background: C.saldo.linha }} />Saldo</span>
+          <span className="serie-th"><i className="serie-ponto" style={{ background: C.guardado.linha }} />Guardado no mês</span>
         </div>
-        {dados.map((d, i) => (
+        {/* Tabela: mês mais recente primeiro (o gráfico segue em ordem cronológica) */}
+        {dados.map((d, i) => ({ d, i })).reverse().map(({ d, i }) => (
           <div key={`${d.mes}-${d.ano}`} className="evo-row">
             <span className="evo-mes">{d.label}</span>
-            <span className="evo-receita">{fmt(d.receitas)}</span>
-            <span className="evo-despesa">{fmt(d.despesas)}</span>
-            <span className={d.saldo >= 0 ? 'evo-saldo-pos' : 'evo-saldo-neg'}>{fmt(d.saldo)}</span>
-            <span className="evo-guardado">{fmt(guardado[i] ?? 0)}</span>
+            <span className="serie-val" style={{ color: C.receitas.texto }}>{fmt(d.receitas)}</span>
+            <span className="serie-val" style={{ color: C.despesas.texto }}>{fmt(d.despesas)}</span>
+            <span className={`serie-val ${d.saldo < 0 ? 'negativo' : ''}`} style={{ color: C.saldo.texto }}>{fmt(d.saldo)}</span>
+            <span className="serie-val" style={{ color: C.guardado.texto }}>{fmt(guardado[i] ?? 0)}</span>
           </div>
         ))}
       </div>
@@ -107,14 +110,13 @@ export default function EvolucaoFinanceira({ despesas, receitas, userId, caixinh
         .evo-variacao.negativo { background: #FEF2F2; color: #E74C3C; }
         .chart-wrap { margin-bottom: 1.25rem; }
         .evo-tabela { display: flex; flex-direction: column; gap: 0.4rem; }
-        .evo-guardado { font-size: 0.8rem; color: #3498DB; font-weight: 600; }
+        .serie-th { display: inline-flex; align-items: center; gap: 5px; }
+        .serie-ponto { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .serie-val { font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .serie-val.negativo { background: rgba(231,76,60,0.08); border-radius: 6px; padding: 1px 6px; width: fit-content; }
         .evo-header { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 0.5rem; padding: 0 0.75rem; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #95A5A6; }
         .evo-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 0.5rem; align-items: center; padding: 0.6rem 0.75rem; background: #F8F9FA; border-radius: 10px; }
         .evo-mes { font-size: 0.82rem; font-weight: 700; color: #2D3436; }
-        .evo-receita { font-size: 0.8rem; color: #2ECC71; font-weight: 600; }
-        .evo-despesa { font-size: 0.8rem; color: #E74C3C; font-weight: 600; }
-        .evo-saldo-pos { font-size: 0.8rem; color: #2ECC71; font-weight: 700; }
-        .evo-saldo-neg { font-size: 0.8rem; color: #E74C3C; font-weight: 700; }
         @media (max-width: 480px) {
           .evo-header, .evo-row { grid-template-columns: 1fr 1fr 1fr; }
           .evo-header span:nth-child(2), .evo-row span:nth-child(2),

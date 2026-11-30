@@ -1,7 +1,8 @@
 import { CheckCircle2, ChevronRight } from 'lucide-react'
 import type { Caixinha, InfoFamilia } from '../../types'
 import CategoryIcon from '../ui/CategoryIcon'
-import { criadorDaCaixinha, nomePessoa } from '../../lib/caixinhas'
+import { criadorDaCaixinha, nomePessoa, previsaoConclusao } from '../../lib/caixinhas'
+import { LinhaPrevisao } from './PrevisaoConclusao'
 
 interface Props {
   caixinha: Caixinha
@@ -30,6 +31,7 @@ export default function CaixinhaCard({ caixinha, onAbrir, familia, meuUid }: Pro
   })()
 
   const mostrarAutor = (familia?.membros.length ?? 0) > 1
+  const previsao = previsaoConclusao(caixinha)
   const criador = mostrarAutor ? nomePessoa(criadorDaCaixinha(caixinha, familia), familia, meuUid) : null
 
   return (
@@ -48,6 +50,7 @@ export default function CaixinhaCard({ caixinha, onAbrir, familia, meuUid }: Pro
               )}
             </div>
           )}
+          {previsao && <div className="card-previsao"><LinhaPrevisao previsao={previsao} /></div>}
           {sugestaoMensal && (
             <div className="card-sugestao">
               💡 {fmt(sugestaoMensal.valor)}/mês por {sugestaoMensal.meses} {sugestaoMensal.meses === 1 ? 'mês' : 'meses'}

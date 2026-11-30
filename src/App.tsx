@@ -76,7 +76,7 @@ export default function App() {
     }
   }, [familiaDoc])
 
-  const previstosApi = useGastosPrevistos(familiaId)
+  const previstosApi = useGastosPrevistos(familiaId, user?.uid)
   const alertasPrevistos = previstosApi.previstos.filter(precisaAtencao).length
 
   // Aceita o convite assim que o usuário estiver logado e perfil + família carregados

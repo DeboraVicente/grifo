@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { PiggyBank, LayoutGrid, TableProperties, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useCaixinhas } from '../hooks/useCaixinhas'
+import { useReceitas } from '../hooks/useReceitas'
+import { proporcaoNoMes } from '../lib/divisao'
 import { useAuthContext } from '../lib/AuthContext'
 import CaixinhaCard from '../components/caixinhas/CaixinhaCard'
 import CaixinhaForm from '../components/caixinhas/CaixinhaForm'
@@ -19,6 +21,13 @@ const MESES_PT = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
 export default function CaixinhasPage({ familiaId, meuUid, temFamilia = false, familia }: { familiaId?: string; meuUid?: string; temFamilia?: boolean; familia?: InfoFamilia }) {
   const { user } = useAuthContext()
   const { caixinhas, loading, criar, editar, remover, adicionarMovimento, removerMovimento } = useCaixinhas(familiaId ?? user?.uid, meuUid ?? user?.uid)
+  // Aporte das caixinhas da família dividido pela renda (como nas despesas)
+  const myUid = meuUid ?? user?.uid
+  const { receitasFamilia } = useReceitas(familiaId ?? myUid, myUid, familia?.membros.map((m) => m.uid) ?? [], familia?.ownerUid)
+  const hojeFracao = new Date()
+  const minhaFracao = temFamilia && familia && myUid && familia.membros.length > 1
+    ? proporcaoNoMes(myUid, receitasFamilia, familia, hojeFracao.getMonth(), hojeFracao.getFullYear())
+    : undefined
 
   const hoje = new Date()
   const [modal, setModal] = useState<ModalTipo>(null)
@@ -103,6 +112,7 @@ export default function CaixinhasPage({ familiaId, meuUid, temFamilia = false, f
         </div>
       ) : visualizacao === 'metas' ? (
         <MetasInvestimento
+          minhaFracao={minhaFracao}
           caixinhas={caixinhas}
           ano={ano}
           mes={mes}
@@ -128,6 +138,7 @@ export default function CaixinhasPage({ familiaId, meuUid, temFamilia = false, f
       {detalhe && (
         <Modal titulo={detalhe.nome} onFechar={() => setDetalheId(null)}>
           <DetalhesCaixinha
+            minhaFracao={minhaFracao}
             caixinha={detalhe}
             familia={familia}
             meuUid={meuUid}
@@ -157,6 +168,8 @@ export default function CaixinhasPage({ familiaId, meuUid, temFamilia = false, f
           onFechar={fecharModal}
         >
           <MovimentoForm
+            minhaFracao={minhaFracao}
+            meuUid={myUid}
             tipo={modal === 'depositar' ? 'entrada' : modal === 'retirar' ? 'saida' : 'rendimento'}
             caixinha={selecionada}
             onSalvar={handleMovimento}

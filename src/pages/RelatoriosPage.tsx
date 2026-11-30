@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
   ArrowUpDown, FolderOpen, CalendarDays, TrendingUp, LineChart, CreditCard,
-  ChevronLeft, ChevronRight, Users } from 'lucide-react'
+  ChevronLeft, ChevronRight, Users, PiggyBank } from 'lucide-react'
 import { useDespesas } from '../hooks/useDespesas'
 import { useReceitas } from '../hooks/useReceitas'
 import { useCartoes } from '../hooks/useCartoes'
@@ -12,6 +12,7 @@ import FluxoCaixaMensal from '../components/relatorios/FluxoCaixaMensal'
 import RelatorioCategoria from '../components/relatorios/RelatorioCategoria'
 import ControleParcelamentos from '../components/relatorios/ControleParcelamentos'
 import ForecastGastos from '../components/relatorios/ForecastGastos'
+import { guardadoDaPessoa } from '../lib/guardado'
 import EvolucaoFinanceira from '../components/relatorios/EvolucaoFinanceira'
 import RelatorioCartoes from '../components/relatorios/RelatorioCartoes'
 import { criadorDaDespesa, filtrarPorVisao } from '../lib/escopo'
@@ -21,6 +22,7 @@ import type { Despesa, GastoPrevisto, InfoFamilia } from '../types'
 import { previstosComoDespesas } from '../lib/previstosRelatorio'
 import { calcFluxoCaixaMensal, fmt } from '../hooks/useRelatorios'
 import type { DetalheFluxo } from '../components/relatorios/ComprometimentoRenda'
+import PrevisaoCaixinhas from '../components/relatorios/PrevisaoCaixinhas'
 
 type RelatorioTipo =
   | 'fluxo'
@@ -30,6 +32,7 @@ type RelatorioTipo =
   | 'forecast'
   | 'evolucao'
   | 'cartoes'
+  | 'caixinhas'
 
 const ABAS: { id: RelatorioTipo; label: string; Icon: LucideIcon }[] = [
   { id: 'fluxo', label: 'Fluxo Mensal', Icon: ArrowUpDown },
@@ -39,6 +42,7 @@ const ABAS: { id: RelatorioTipo; label: string; Icon: LucideIcon }[] = [
   { id: 'cartoes', label: 'Cartões', Icon: CreditCard },
   { id: 'forecast', label: 'Projeção', Icon: TrendingUp },
   { id: 'evolucao', label: 'Evolução', Icon: LineChart },
+  { id: 'caixinhas', label: 'Caixinhas', Icon: PiggyBank },
 ]
 
 const NOMES_MES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
@@ -98,9 +102,14 @@ export default function RelatoriosPage({ familiaId, meuUid, temFamilia = false, 
     else setMes(m => m + dir)
   }
 
-  const isTemporal = !['parcelamentos', 'forecast', 'evolucao', 'cartoes'].includes(abaAtiva)
+  const isTemporal = !['parcelamentos', 'forecast', 'evolucao', 'cartoes', 'caixinhas'].includes(abaAtiva)
 
   const relatorioProps = { despesas, receitas, caixinhas, userId: uid ?? '', mes, ano }
+  // Evolução: em família, só o dinheiro que EU guardei (inclusive nas caixinhas e previstos da família)
+  const meuGuardado = useMemo(
+    () => (emFamilia && myUid ? guardadoDaPessoa(todasCaixinhas, previstos, myUid) : { caixinhas: todasCaixinhas, previstos }),
+    [emFamilia, myUid, todasCaixinhas, previstos],
+  )
   // Aba Família: fluxo da casa com valor cheio e a renda de todos os membros
   const relatorioFamiliaProps = { despesas: despesasFamiliares, receitas: receitasFamilia, caixinhas: caixinhasFamilia, userId: uid ?? '', mes, ano }
 
@@ -163,7 +172,7 @@ export default function RelatoriosPage({ familiaId, meuUid, temFamilia = false, 
           <button className="nav-btn" onClick={() => isTemporal && navegarMes(1)} disabled={!isTemporal}><ChevronRight size={16} /></button>
         </div>
       </div>
-      
+
       <div className="rel-abas-scroll">
         <div className="rel-abas">
           {abas.map(({ id, label, Icon }) => (
@@ -188,8 +197,9 @@ export default function RelatoriosPage({ familiaId, meuUid, temFamilia = false, 
         {abaAtiva === 'fluxo' && <FluxoCaixaMensal {...relatorioProps} detalhe={detalheMeu} aportesDe={emFamilia ? myUid : undefined} />}
         {abaAtiva === 'categorias' && <RelatorioCategoria {...relatorioProps} />}
         {abaAtiva === 'parcelamentos' && <ControleParcelamentos {...relatorioProps} />}
-        {abaAtiva === 'forecast' && <ForecastGastos {...relatorioProps} previstos={previstos} />}
-        {abaAtiva === 'evolucao' && <EvolucaoFinanceira {...relatorioProps} previstos={previstos} />}
+        {abaAtiva === 'forecast' && <ForecastGastos {...relatorioProps} />}
+        {abaAtiva === 'caixinhas' && <PrevisaoCaixinhas caixinhas={todasCaixinhas} />}
+        {abaAtiva === 'evolucao' && <EvolucaoFinanceira {...relatorioProps} caixinhas={meuGuardado.caixinhas} previstos={meuGuardado.previstos} />}
         {abaAtiva === 'familia' && (
           <div className="rel-familia">
             {divisao && <DivisaoFamiliaCard divisao={divisao} mes={mes} ano={ano} meuUid={myUid} />}

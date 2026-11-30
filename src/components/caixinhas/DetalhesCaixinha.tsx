@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { ArrowUp, ChevronLeft, ChevronRight, ArrowDown, TrendingUp, Sparkles, Pencil, Trash2, CheckCircle2 } from 'lucide-react'
 import type { Caixinha, InfoFamilia, MovimentoCaixinha } from '../../types'
 import CategoryIcon from '../ui/CategoryIcon'
-import { aportesPorPessoa, criadorDaCaixinha, nomePessoa } from '../../lib/caixinhas'
+import { aportesPorPessoa, criadorDaCaixinha, minhaParteDoAporte, nomePessoa, previsaoConclusao } from '../../lib/caixinhas'
+import { DetalhePrevisao } from './PrevisaoConclusao'
 
 interface Props {
   caixinha: Caixinha
@@ -14,6 +15,8 @@ interface Props {
   onEditar: () => void
   onRemover: () => void
   onRemoverMovimento: (m: MovimentoCaixinha) => void
+  /** Caixinha da família: proporção da sua renda para dividir o aporte */
+  minhaFracao?: number
 }
 
 const fmt = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -24,7 +27,7 @@ const POR_PAGINA = 5
 
 /** Conteúdo do diálogo que abre ao tocar numa caixinha. */
 export default function DetalhesCaixinha({
-  caixinha: c, familia, meuUid, onDepositar, onRetirar, onRendimento, onEditar, onRemover, onRemoverMovimento,
+  caixinha: c, familia, meuUid, onDepositar, onRetirar, onRendimento, onEditar, onRemover, onRemoverMovimento, minhaFracao,
 }: Props) {
   const emFamilia = (familia?.membros.length ?? 0) > 1
   const hoje = new Date()
@@ -32,6 +35,7 @@ export default function DetalhesCaixinha({
   const criador = nomePessoa(criadorDaCaixinha(c, familia), familia, meuUid)
   const aportesMes = aportesPorPessoa(c, hoje.getFullYear(), hoje.getMonth() + 1)
   const totalMes = aportesMes.reduce((s, a) => s + a.valor, 0)
+  const previsao = previsaoConclusao(c)
   const historico = [...(c.historico ?? [])].sort((a, b) => b.data.localeCompare(a.data))
   const [pagina, setPagina] = useState(0)
   const totalPaginas = Math.max(1, Math.ceil(historico.length / POR_PAGINA))
@@ -54,6 +58,9 @@ export default function DetalhesCaixinha({
     ...(c.valorMeta ? [{ label: 'Meta', valor: fmt(c.valorMeta) }] : []),
     ...(c.dataObjetivo ? [{ label: 'Prazo', valor: fmtData(c.dataObjetivo) }] : []),
     ...(c.metaMensal ? [{ label: 'Aporte mensal', valor: fmt(c.metaMensal) }] : []),
+    ...(c.metaMensal && c.escopo !== 'pessoal' && minhaFracao !== undefined
+      ? [{ label: `Sua parte (${Math.round(minhaFracao * 100)}% da renda)`, valor: `${fmt(minhaParteDoAporte(c, minhaFracao)!)}/mês` }]
+      : []),
     ...(sugestaoMensal ? [{ label: 'Para bater a meta', valor: `${fmt(sugestaoMensal.valor)}/mês por ${sugestaoMensal.meses} ${sugestaoMensal.meses === 1 ? 'mês' : 'meses'}` }] : []),
     { label: 'Aportado este mês', valor: fmt(totalMes) },
   ]
@@ -75,6 +82,8 @@ export default function DetalhesCaixinha({
           <span>{progresso.toFixed(0)}% de {fmt(c.valorMeta!)}</span>
         </div>
       )}
+
+      {previsao && <DetalhePrevisao previsao={previsao} />}
 
       <div className="dc-acoes">
         <button type="button" className="dc-acao dep" onClick={onDepositar}><ArrowUp size={16} /> Depositar</button>

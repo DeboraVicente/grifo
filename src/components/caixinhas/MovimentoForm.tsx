@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Caixinha } from '../../types'
+import { aportadoPorMimNoMes, minhaParteDoAporte } from '../../lib/caixinhas'
 
 export type TipoMovimento = 'entrada' | 'saida' | 'rendimento'
 
@@ -8,6 +9,9 @@ interface Props {
   caixinha: Caixinha
   onSalvar: (dados: { valor: number; data: string; observacao: string }) => Promise<void>
   onCancelar: () => void
+  /** Caixinha da família: proporção da sua renda (o aporte é dividido como as despesas) */
+  minhaFracao?: number
+  meuUid?: string
 }
 
 const fmt = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -29,7 +33,7 @@ function aportadoNoMes(c: Caixinha, dataISO: string): number {
  * O valor começa vazio: é o quanto você realmente movimentou.
  * As sugestões (aporte do mês, falta para a meta, saldo) são atalhos de um toque.
  */
-export default function MovimentoForm({ tipo, caixinha, onSalvar, onCancelar }: Props) {
+export default function MovimentoForm({ tipo, caixinha, onSalvar, onCancelar, minhaFracao, meuUid }: Props) {
   const [valor, setValor] = useState(0)
   const [data, setData] = useState(hojeISO())
   const [observacao, setObservacao] = useState('')
@@ -37,7 +41,12 @@ export default function MovimentoForm({ tipo, caixinha, onSalvar, onCancelar }: 
 
   const sugestoes: { label: string; valor: number }[] = []
   if (tipo === 'entrada') {
-    if (caixinha.metaMensal) {
+    const parte = minhaParteDoAporte(caixinha, minhaFracao)
+    if (parte !== null && caixinha.escopo !== 'pessoal' && minhaFracao !== undefined) {
+      // Família: sugere a sua parte do aporte, descontando o que você já depositou no mês
+      const faltaMinha = parte - aportadoPorMimNoMes(caixinha, meuUid, data.slice(0, 7))
+      if (faltaMinha > 0.004) sugestoes.push({ label: `Sua parte (${Math.round(minhaFracao * 100)}%)`, valor: faltaMinha })
+    } else if (caixinha.metaMensal) {
       const faltaMes = caixinha.metaMensal - aportadoNoMes(caixinha, data)
       if (faltaMes > 0.004) sugestoes.push({ label: 'Aporte do mês', valor: faltaMes })
     }
