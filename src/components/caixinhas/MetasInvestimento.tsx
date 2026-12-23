@@ -38,7 +38,7 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar }: 
         {caixinhasComMeta.length > 0 && (
           <ResumoMobile itens={[
             { label: 'Meta do mês', valor: fmt(totalMeta) },
-            { label: 'Aportado', valor: fmt(totalInvestido), cor: '#27AE60' },
+            { label: 'Aportado', valor: fmt(totalInvestido), cor: '#1B7F4B' },
             { label: 'Falta', valor: fmt(Math.max(totalMeta - totalInvestido, 0)), destaque: true },
           ]} />
         )}
@@ -51,7 +51,7 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar }: 
               const progresso = c.valorMeta ? Math.min((c.valorAtual / c.valorMeta) * 100, 100) : null
               return {
                 id: c.id,
-                icone: <CategoryIcon categoria={c.categoria} size={18} color="#636e72" />,
+                icone: <CategoryIcon categoria={c.categoria} size={18} color="#6B4F63" />,
                 titulo: c.nome,
                 detalhes: [`${fmt(investido)} de ${fmt(c.metaMensal!)} no mês`],
                 status: <span className={`badge-status ${aportou ? 'aportou' : 'nao-aportou'}`}>{aportou ? 'Aportou' : 'Não aportou'}</span>,
@@ -71,12 +71,12 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar }: 
         <style>{`
           .metas-mobile { display: flex; flex-direction: column; gap: 0.85rem; }
           .metas-m-prog { display: flex; flex-direction: column; gap: 3px; }
-          .metas-mobile .prog-bar { display: block; height: 5px; background: #F1F2F6; border-radius: 3px; overflow: hidden; }
-          .metas-mobile .prog-fill { display: block; height: 100%; background: linear-gradient(90deg, #C8A45A, #D4AF37); border-radius: 3px; }
-          .metas-mobile .prog-label { font-size: 0.72rem; color: #95A5A6; font-variant-numeric: tabular-nums; }
+          .metas-mobile .prog-bar { display: block; height: 5px; background: #F6EBDD; border-radius: 3px; overflow: hidden; }
+          .metas-mobile .prog-fill { display: block; height: 100%; background: linear-gradient(90deg, #F0B93A, #FFD06A); border-radius: 3px; }
+          .metas-mobile .prog-label { font-size: 0.72rem; color: #806878; font-variant-numeric: tabular-nums; }
           .badge-status { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.66rem; font-weight: 700; white-space: nowrap; }
-          .badge-status.aportou { background: #E8F5E9; color: #27AE60; }
-          .badge-status.nao-aportou { background: #FFF5F5; color: #E74C3C; }
+          .badge-status.aportou { background: #E8F5E9; color: #1B7F4B; }
+          .badge-status.nao-aportou { background: #FFF5F5; color: #C93B2B; }
         `}</style>
       </div>
     )
@@ -116,7 +116,7 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar }: 
                     <td className="col-motivo">
                       <div className="motivo-cell">
                         <div className="motivo-icon">
-                          <CategoryIcon categoria={c.categoria} size={18} color="#636e72" />
+                          <CategoryIcon categoria={c.categoria} size={18} color="#6B4F63" />
                         </div>
                         <span className="motivo-nome">{c.nome}</span>
                       </div>
@@ -172,11 +172,11 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar }: 
 
 
         .metas-vazio {
-          text-align: center; color: #95A5A6; font-size: 0.88rem;
+          text-align: center; color: #806878; font-size: 0.88rem;
           padding: 3rem 1rem; line-height: 1.7;
         }
 
-        .metas-tabela-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid #F1F2F6; }
+        .metas-tabela-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid #F6EBDD; }
 
         .metas-tabela {
           width: 100%; border-collapse: collapse;
@@ -184,13 +184,13 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar }: 
         }
 
         .metas-tabela thead tr {
-          background: #F8F9FA;
-          border-bottom: 1px solid #F1F2F6;
+          background: #FFF9EE;
+          border-bottom: 1px solid #F6EBDD;
         }
 
         .metas-tabela th {
           padding: 0.85rem 1rem;
-          color: #95A5A6; font-size: 0.72rem; font-weight: 700;
+          color: #806878; font-size: 0.72rem; font-weight: 700;
           letter-spacing: 0.05em; text-transform: uppercase;
           text-align: left; white-space: nowrap;
         }
@@ -199,15 +199,15 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar }: 
         .metas-tabela th.col-acao { width: 48px; }
 
         .metas-tabela tbody tr {
-          border-bottom: 1px solid #F8F9FA;
+          border-bottom: 1px solid #FFF9EE;
           transition: background 0.15s;
         }
         .metas-tabela tbody tr:last-child { border-bottom: none; }
-        .metas-tabela tbody tr:hover { background: #FAFBFC; }
+        .metas-tabela tbody tr:hover { background: #FFFBF3; }
 
         .metas-tabela td {
           padding: 1rem;
-          color: #2D3436;
+          color: #35112E;
           vertical-align: middle;
         }
         .metas-tabela td.col-num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -215,40 +215,40 @@ export default function MetasInvestimento({ caixinhas, ano, mes, onDepositar }: 
 
         .motivo-cell { display: flex; align-items: center; gap: 0.75rem; }
         .motivo-icon {
-          width: 36px; height: 36px; background: #F8F9FA; border-radius: 10px;
+          width: 36px; height: 36px; background: #FFF9EE; border-radius: 10px;
           display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .motivo-nome { font-weight: 600; color: #2D3436; }
+        .motivo-nome { font-weight: 600; color: #35112E; }
 
-        .aporte { color: #636E72; }
-        .investido-valor { font-weight: 600; color: #2ECC71; }
-        .sem-valor { color: #BDC3C7; }
+        .aporte { color: #6B4F63; }
+        .investido-valor { font-weight: 600; color: #1B7F4B; }
+        .sem-valor { color: #A08A98; }
 
         .prog-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 150px; }
-        .prog-bar { height: 6px; background: #F1F2F6; border-radius: 3px; overflow: hidden; }
+        .prog-bar { height: 6px; background: #F6EBDD; border-radius: 3px; overflow: hidden; }
         .prog-fill {
           height: 100%;
-          background: linear-gradient(90deg, #C8A45A, #D4AF37);
+          background: linear-gradient(90deg, #F0B93A, #FFD06A);
           border-radius: 3px;
           transition: width 0.5s ease;
         }
-        .prog-label { font-size: 0.72rem; color: #95A5A6; font-variant-numeric: tabular-nums; }
+        .prog-label { font-size: 0.72rem; color: #806878; font-variant-numeric: tabular-nums; }
 
         .badge-status {
           display: inline-block;
           padding: 3px 10px; border-radius: 20px;
           font-size: 0.72rem; font-weight: 700; white-space: nowrap;
         }
-        .badge-status.aportou { background: #E8F5E9; color: #27AE60; }
-        .badge-status.nao-aportou { background: #FFF5F5; color: #E74C3C; }
+        .badge-status.aportou { background: #E8F5E9; color: #1B7F4B; }
+        .badge-status.nao-aportou { background: #FFF5F5; color: #C93B2B; }
 
         .btn-aportar {
           display: flex; align-items: center; justify-content: center;
           width: 30px; height: 30px; border-radius: 8px;
-          background: #E8F5E9; color: #2ECC71; border: none;
+          background: #E8F5E9; color: #1B7F4B; border: none;
           cursor: pointer; transition: all 0.15s;
         }
-        .btn-aportar:hover { background: #2ECC71; color: white; }
+        .btn-aportar:hover { background: #1B7F4B; color: white; }
 
         @media (max-width: 700px) {
           .metas-tabela th.col-progresso,

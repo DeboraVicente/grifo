@@ -1,4 +1,7 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
+
+/** Moedas repartidas entre as duas pilhas */
+const MOEDAS = 10
 
 const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 
@@ -29,7 +32,15 @@ export default function CalculadoraDivisao() {
             onChange={(e) => setV({ ...v, [id]: Number(e.target.value) })} />
         </div>
       ))}
-      <div className="lp-barra" aria-hidden="true"><span style={{ width: `${pctA}%` }} /></div>
+      <div className="lp-pilhas" aria-hidden="true">
+        {[pctA, 100 - pctA].map((pct, lado) => (
+          <div className="lp-pilha" key={lado}>
+            {Array.from({ length: MOEDAS }, (_, i) => (
+              <i key={i} className={i < Math.round((pct / 100) * MOEDAS) ? 'on' : ''} style={{ '--i': i } as CSSProperties} />
+            ))}
+          </div>
+        ))}
+      </div>
       <div className="lp-cotas" aria-live="polite">
         <div><span>Marina paga {pctA}%</span><strong>{brl(cotaA)}</strong></div>
         <div><span>Caio paga {100 - pctA}%</span><strong>{brl(v.contas - cotaA)}</strong></div>

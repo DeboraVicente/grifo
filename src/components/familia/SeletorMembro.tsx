@@ -22,7 +22,7 @@ export default function SeletorMembro({ label, membros, valor, onChange }: Props
       <style>{`
         .seletor-membro { display: flex; flex-direction: column; gap: 0.4rem; }
         .seletor-membro-label {
-          color: #2D3436; font-size: 0.72rem; font-weight: 700;
+          color: #35112E; font-size: 0.72rem; font-weight: 700;
           text-transform: uppercase; letter-spacing: 0.05em;
         }
         .seletor-membro-opcoes { flex-wrap: wrap; }

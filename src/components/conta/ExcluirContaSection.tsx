@@ -72,22 +72,22 @@ export default function ExcluirContaSection({ user }: { user: User }) {
       <style>{`
         .excluir-conta { border: 1px solid #FDCECE; }
         .btn-excluir-conta {
-          align-self: flex-start; border: 1px solid #FDCECE; color: #D63031; background: none;
+          align-self: flex-start; border: 1px solid #FDCECE; color: #C93B2B; background: none;
           border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.85rem; font-weight: 600;
           cursor: pointer; font-family: inherit;
         }
         .btn-excluir-conta:hover { background: #FFF5F5; }
         .excluir-form { display: flex; flex-direction: column; gap: 0.5rem; }
         .excluir-aviso {
-          display: flex; align-items: center; gap: 0.4rem; color: #D63031;
+          display: flex; align-items: center; gap: 0.4rem; color: #C93B2B;
           font-size: 0.82rem; font-weight: 700;
         }
-        .excluir-label { font-size: 0.75rem; font-weight: 700; color: #636E72; margin-top: 0.35rem; }
+        .excluir-label { font-size: 0.75rem; font-weight: 700; color: #6B4F63; margin-top: 0.35rem; }
         .excluir-senha { position: relative; display: flex; }
         .excluir-senha .field-input { flex: 1; min-width: 0; padding-right: 2.75rem; }
         .excluir-ver {
           position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%);
-          width: 36px; height: 36px; border: none; background: none; color: #95A5A6;
+          width: 36px; height: 36px; border: none; background: none; color: #806878;
           display: flex; align-items: center; justify-content: center; cursor: pointer;
         }
         .excluir-acoes { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
@@ -95,8 +95,8 @@ export default function ExcluirContaSection({ user }: { user: User }) {
           flex: 1; border-radius: 10px; padding: 0.75rem; font-size: 0.85rem; font-weight: 700;
           cursor: pointer; font-family: inherit;
         }
-        .btn-cancelar-excluir { background: #F1F2F6; color: #636E72; border: none; }
-        .btn-confirmar-excluir { background: #D63031; color: #fff; border: none; }
+        .btn-cancelar-excluir { background: #F6EBDD; color: #6B4F63; border: none; }
+        .btn-confirmar-excluir { background: #C93B2B; color: #fff; border: none; }
         .btn-confirmar-excluir:disabled, .btn-cancelar-excluir:disabled { opacity: 0.45; cursor: default; }
       `}</style>
     </div>

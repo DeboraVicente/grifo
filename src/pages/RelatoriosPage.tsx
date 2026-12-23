@@ -202,19 +202,19 @@ export default function RelatoriosPage({ familiaId, meuUid, temFamilia = false, 
 
         .rel-resumo {
           display: flex; align-items: center; gap: 0;
-          background: #FFFFFF; border: 1px solid #F1F2F6;
+          background: #FFFFFF; border: 1px solid #F6EBDD;
           border-radius: 16px; padding: 1.25rem;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+          box-shadow: 0 4px 12px rgba(53,17,46,0.03);
         }
         .rel-resumo-item { display: flex; flex-direction: column; gap: 0.2rem; flex: 1; }
-        .rel-resumo-sep { width: 1px; background: #F1F2F6; align-self: stretch; margin: 0 1rem; }
-        .rel-resumo-label { color: #95A5A6; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-        .rel-resumo-valor { font-size: 1.5rem; font-weight: 800; color: #2D3436; margin-top: 4px; display: block; }
-        .rel-despesa { color: #E74C3C; }
-        .rel-poupanca { color: #2ECC71; }
+        .rel-resumo-sep { width: 1px; background: #F6EBDD; align-self: stretch; margin: 0 1rem; }
+        .rel-resumo-label { color: #806878; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        .rel-resumo-valor { font-size: 1.5rem; font-weight: 800; color: #35112E; margin-top: 4px; display: block; }
+        .rel-despesa { color: #C93B2B; }
+        .rel-poupanca { color: #1B7F4B; }
 
 
-        .rel-abas-scroll { margin: 0 -1.25rem; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }        .rel-abas-scroll::-webkit-scrollbar { display: none; }
+        .rel-abas-scroll { margin: 0 -0.85rem; padding: 0 0.85rem; overflow-x: auto; scrollbar-width: none; }        .rel-abas-scroll::-webkit-scrollbar { display: none; }
         .rel-abas { display: flex; gap: 0.6rem; padding: 0.2rem; width: max-content; }
         .rel-aba { 
           display: flex; 
@@ -222,34 +222,34 @@ export default function RelatoriosPage({ familiaId, meuUid, temFamilia = false, 
           align-items: center; 
           gap: 0.6rem; 
           background: #FFFFFF; 
-          border: 1px solid #F1F2F6; 
+          border: 1px solid #F6EBDD; 
           border-radius: 12px; 
           padding: 0.6rem 1rem; 
           cursor: pointer; 
-          color: #95A5A6;
+          color: #806878;
           transition: all 0.2s;
         }
         .rel-aba.active { 
-          background: #C8A45A; 
-          color: #FFFFFF; 
-          border-color: #C8A45A;
-          box-shadow: 0 4px 12px rgba(200,164,90,0.3);
+          background: #F0B93A; 
+          color: #35112E; 
+          border-color: #F0B93A;
+          box-shadow: 0 4px 12px rgba(240,185,58,0.3);
         }
         .aba-label { font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
 
         .rel-conteudo { 
           background: #FFFFFF; 
-          border: 1px solid #F1F2F6; 
+          border: 1px solid #F6EBDD; 
           border-radius: 20px; 
           padding: 1.5rem;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+          box-shadow: 0 4px 20px rgba(53,17,46,0.02);
         }
         .conteudo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .rel-nome-ativo { font-size: 1.1rem; font-weight: 800; color: #2D3436; margin: 0; }
-        .tag-global { background: #F1F2F6; color: #95A5A6; font-size: 0.65rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
+        .rel-nome-ativo { font-size: 1.1rem; font-weight: 800; color: #35112E; margin: 0; }
+        .tag-global { background: #F6EBDD; color: #806878; font-size: 0.65rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
 
         .relatorio-section { display: flex; flex-direction: column; gap: 0; }
-        .estado-vazio-rel { text-align: center; padding: 3rem 1rem; color: #95A5A6; font-size: 0.88rem; line-height: 1.6; }
+        .estado-vazio-rel { text-align: center; padding: 3rem 1rem; color: #806878; font-size: 0.88rem; line-height: 1.6; }
 
         @media (max-width: 600px) {
           .rel-header-container { flex-direction: column; align-items: flex-start; }

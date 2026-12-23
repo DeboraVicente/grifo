@@ -140,15 +140,15 @@ export default function ReceitasPage({ familiaId, meuUid, temFamilia = false, fa
         .receitas-page { display: flex; flex-direction: column; gap: 1rem; }
         .rp-resumo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
         .rp-metrica {
-          background: #fff; border: 1px solid #F1F2F6; border-radius: 14px;
+          background: #fff; border: 1px solid #F6EBDD; border-radius: 14px;
           padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+          box-shadow: 0 4px 12px rgba(53,17,46,0.03);
         }
-        .rp-metrica span { font-size: 0.68rem; font-weight: 700; color: #95A5A6; text-transform: uppercase; letter-spacing: 0.05em; }
-        .rp-metrica strong { font-size: 1.15rem; font-weight: 800; color: #2D3436; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .rp-metrica.destaque strong { color: #27AE60; }
+        .rp-metrica span { font-size: 0.68rem; font-weight: 700; color: #806878; text-transform: uppercase; letter-spacing: 0.05em; }
+        .rp-metrica strong { font-size: 1.15rem; font-weight: 800; color: #35112E; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rp-metrica.destaque strong { color: #1B7F4B; }
         .rp-cards { display: flex; flex-direction: column; gap: 0.75rem; }
-        .rp-vazio { text-align: center; padding: 3rem 1rem; color: #95A5A6; font-size: 0.9rem; }
+        .rp-vazio { text-align: center; padding: 3rem 1rem; color: #806878; font-size: 0.9rem; }
         @media (max-width: 480px) {
           .rp-resumo { grid-template-columns: 1fr 1fr; }
           .rp-metrica.destaque { grid-column: 1 / -1; }

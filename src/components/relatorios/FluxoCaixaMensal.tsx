@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Search } from 'lucide-react'
 import ComprometimentoRenda, { type DetalheFluxo } from './ComprometimentoRenda'
 import Modal from '../ui/Modal'
+import Valor from '../ui/Valor'
 
 interface Props {
   despesas: Despesa[]
@@ -80,7 +81,7 @@ export default function FluxoCaixaMensal({ despesas, receitas, caixinhas, userId
       <div className="fluxo-cards">
         <div className="fluxo-card receita">
           <span className="fc-label">Total Receitas</span>
-          <span className="fc-valor">{fmt(dados.totalReceitas)}</span>
+          <span className="fc-valor"><Valor v={dados.totalReceitas} /></span>
         </div>
         <div className="fluxo-card despesa">
           <span className="fc-label fc-label-acao">
@@ -92,17 +93,17 @@ export default function FluxoCaixaMensal({ despesas, receitas, caixinhas, userId
               </button>
             )}
           </span>
-          <span className="fc-valor">{fmt(detalhe ? detalhe.totalPagina : dados.totalDespesas)}</span>
+          <span className="fc-valor"><Valor v={detalhe ? detalhe.totalPagina : dados.totalDespesas} /></span>
           {detalhe && <span className="fc-sub">comprometido: {fmt(dados.totalDespesas)}</span>}
         </div>
         <div className="fluxo-card caixinha">
           <span className="fc-label">Investido em Caixinhas</span>
-          <span className="fc-valor">{fmt(investidoMes)}</span>
+          <span className="fc-valor"><Valor v={investidoMes} /></span>
           <span className="fc-sub">total acumulado: {fmt(totalCaixinhas)}</span>
         </div>
         <div className={`fluxo-card saldo ${saldoPositivo ? 'positivo' : 'negativo'}`}>
           <span className="fc-label">Saldo do Mês</span>
-          <span className="fc-valor">{fmt(dados.saldo)}</span>
+          <span className="fc-valor"><Valor v={dados.saldo} /></span>
         </div>
       </div>
 
@@ -252,66 +253,76 @@ export default function FluxoCaixaMensal({ despesas, receitas, caixinhas, userId
         /* Cards */
         .fluxo-cards { display: grid; grid-template-columns:  repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
         @media (max-width: 480px) { .fluxo-cards { grid-template-columns: 1fr; } }
-        .fluxo-card { background: #F8F9FA; border: 1px solid #F1F2F6; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
-        .fluxo-card.saldo { grid-column: 1 / -1; }
-        .fluxo-card.receita { border-left: 3px solid #2ECC71; }
-        .fluxo-card.despesa { border-left: 3px solid #E74C3C; }
-        .fluxo-card.caixinha { border-left: 3px solid #C8A45A; }
-        .fluxo-card.positivo { border-left: 3px solid #2ECC71; background: #F0FDF4; }
-        .fluxo-card.negativo { border-left: 3px solid #E74C3C; background: #FEF2F2; }
-        .fc-label { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #95A5A6; }
-        .fc-valor { font-size: 1.3rem; font-weight: 800; color: #2D3436; }
-        .fc-sub { font-size: 0.7rem; color: #95A5A6; }
+        .fluxo-card { background: #FFF9EE; border: 1px solid #F6EBDD; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+        .fluxo-card.saldo {
+          grid-column: 1 / -1; order: -1; background: #35112E; border: none; border-radius: 14px 14px 0 0;
+          padding: 1.25rem 1.25rem 1.1rem; margin-bottom: 0.7rem; position: relative;
+        }
+        .fluxo-card.saldo::after {
+          content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px; background: inherit;
+          -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 20px 10px repeat-x;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 20px 10px repeat-x;
+        }
+        .fluxo-card.saldo .fc-label { color: #E9D3E2; font-size: 0.85rem; }
+        .fluxo-card.saldo .fc-valor { font-size: 2.3rem; letter-spacing: -0.03em; line-height: 1.15; }
+        .fluxo-card.saldo.positivo .fc-valor { color: #F0B93A; }
+        .fluxo-card.saldo.negativo .fc-valor { color: #FF9A82; }
+        .fluxo-card.receita { background: #E3F3E8; border-color: #E3F3E8; }
+        .fluxo-card.despesa { background: #FFE3DB; border-color: #FFE3DB; }
+        .fluxo-card.caixinha { background: #FFEFC4; border-color: #FFEFC4; }
+        .fc-label { font-size: 0.8rem; font-weight: 600; color: #6B4F63; }
+        .fc-valor { font-size: 1.3rem; font-weight: 800; color: #35112E; }
+        .fc-sub { font-size: 0.75rem; color: #6B4F63; }
         .fc-label-acao { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
         .fc-detalhe {
           display: flex; align-items: center; justify-content: center; width: 26px; height: 26px;
-          border: none; border-radius: 8px; background: rgba(200,164,90,0.12); color: #A8853F; cursor: pointer;
+          border: none; border-radius: 8px; background: rgba(240,185,58,0.12); color: #8A5A00; cursor: pointer;
         }
-        .fc-detalhe:hover { background: #C8A45A; color: #fff; }
-        .fc-modal-intro { font-size: 0.85rem; color: #636E72; line-height: 1.5; margin: 0 0 1rem; }
+        .fc-detalhe:hover { background: #F0B93A; color: #35112E; }
+        .fc-modal-intro { font-size: 0.85rem; color: #6B4F63; line-height: 1.5; margin: 0 0 1rem; }
 
 
         /* Barra proporção */
         .proporcao-wrap { margin-bottom: 1.25rem; }
         .proporcao-labels { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
-        .prop-label-receita { font-size: 0.75rem; font-weight: 700; color: #2ECC71; }
-        .prop-label-despesa { font-size: 0.75rem; font-weight: 700; color: #E74C3C; }
-        .proporcao-barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; background: #F1F2F6; }
-        .prop-fill-receita { background: #2ECC71; border-radius: 6px 0 0 6px; transition: width 0.5s ease; }
-        .prop-fill-despesa { background: #E74C3C; border-radius: 0 6px 6px 0; transition: width 0.5s ease; flex: 1; }
+        .prop-label-receita { font-size: 0.75rem; font-weight: 700; color: #1B7F4B; }
+        .prop-label-despesa { font-size: 0.75rem; font-weight: 700; color: #C93B2B; }
+        .proporcao-barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; background: #F6EBDD; }
+        .prop-fill-receita { background: #1B7F4B; border-radius: 6px 0 0 6px; transition: width 0.5s ease; }
+        .prop-fill-despesa { background: #C93B2B; border-radius: 0 6px 6px 0; transition: width 0.5s ease; flex: 1; }
         .proporcao-valores { display: flex; justify-content: space-between; margin-top: 0.35rem; }
-        .proporcao-valores span { font-size: 0.72rem; color: #95A5A6; font-variant-numeric: tabular-nums; }
+        .proporcao-valores span { font-size: 0.72rem; color: #806878; font-variant-numeric: tabular-nums; }
 
         /* Breakdown */
         .breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
         @media (max-width: 560px) { .breakdown-grid { grid-template-columns: 1fr; } }
-        .breakdown-card { background: #F8F9FA; border: 1px solid #F1F2F6; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
-        .bk-titulo { font-size: 0.65rem; font-weight: 700; color: #95A5A6; text-transform: uppercase; letter-spacing: 0.05em; }
+        .breakdown-card { background: #FFF9EE; border: 1px solid #F6EBDD; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .bk-titulo { font-size: 0.65rem; font-weight: 700; color: #806878; text-transform: uppercase; letter-spacing: 0.05em; }
         .bk-barra { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 1px; }
         .bk-fill { transition: width 0.5s ease; }
         .bk-fill.fixo { background: #8E44AD; }
-        .bk-fill.variavel { background: #BDC3C7; flex: 1; }
-        .bk-fill.pago { background: #2ECC71; }
+        .bk-fill.variavel { background: #A08A98; flex: 1; }
+        .bk-fill.pago { background: #1B7F4B; }
         .bk-fill.pendente { background: #FAD7A0; flex: 1; }
         .bk-legenda { display: flex; flex-direction: column; gap: 0.5rem; }
         .bk-leg-item { display: flex; align-items: center; gap: 0.6rem; }
         .bk-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
         .bk-dot.fixo-dot { background: #8E44AD; }
-        .bk-dot.variavel-dot { background: #BDC3C7; }
-        .bk-dot.pago-dot { background: #2ECC71; }
+        .bk-dot.variavel-dot { background: #A08A98; }
+        .bk-dot.pago-dot { background: #1B7F4B; }
         .bk-dot.pendente-dot { background: #FAD7A0; border: 1px solid #E67E22; }
         .bk-leg-item > div { flex: 1; display: flex; flex-direction: column; gap: 1px; }
-        .bk-leg-label { font-size: 0.75rem; font-weight: 600; color: #636E72; }
-        .bk-leg-valor { font-size: 0.8rem; font-weight: 700; color: #2D3436; font-variant-numeric: tabular-nums; }
-        .bk-leg-pct { font-size: 0.72rem; font-weight: 700; color: #95A5A6; flex-shrink: 0; }
+        .bk-leg-label { font-size: 0.75rem; font-weight: 600; color: #6B4F63; }
+        .bk-leg-valor { font-size: 0.8rem; font-weight: 700; color: #35112E; font-variant-numeric: tabular-nums; }
+        .bk-leg-pct { font-size: 0.72rem; font-weight: 700; color: #806878; flex-shrink: 0; }
 
         /* Regra 50/20/30 */
         .regra-wrap {
-          background: #F8F9FA; border: 1px solid #F1F2F6; border-radius: 16px;
+          background: #FFF9EE; border: 1px solid #F6EBDD; border-radius: 16px;
           padding: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem;
         }
         .regra-header { display: flex; flex-direction: column; gap: 0.1rem; }
-        .regra-titulo { font-size: 0.88rem; font-weight: 800; color: #2D3436; }
+        .regra-titulo { font-size: 0.88rem; font-weight: 800; color: #35112E; }
 
         .regra-itens { display: flex; flex-direction: column; gap: 1rem; }
 
@@ -323,32 +334,32 @@ export default function FluxoCaixaMensal({ despesas, receitas, caixinhas, userId
           font-size: 0.65rem; font-weight: 800; border-radius: 6px;
           padding: 3px 7px; flex-shrink: 0; margin-top: 1px;
         }
-        .regra-badge.essencial { background: rgba(52,152,219,0.12); color: #2980B9; }
-        .regra-badge.investimento { background: rgba(200,164,90,0.15); color: #C8A45A; }
+        .regra-badge.essencial { background: rgba(52,152,219,0.12); color: #2F7DB8; }
+        .regra-badge.investimento { background: rgba(240,185,58,0.15); color: #8A5A00; }
         .regra-badge.qualidade { background: rgba(142,68,173,0.12); color: #8E44AD; }
 
-        .regra-nome { display: block; font-size: 0.82rem; font-weight: 700; color: #2D3436; }
+        .regra-nome { display: block; font-size: 0.82rem; font-weight: 700; color: #35112E; }
 
         .regra-valores { display: flex; align-items: baseline; gap: 0.2rem; flex-shrink: 0; }
         .regra-real { font-size: 0.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-        .regra-real.ok { color: #2ECC71; }
-        .regra-real.excedeu { color: #E74C3C; }
-        .regra-real.abaixo { color: #95A5A6; }
-        .regra-meta { font-size: 0.72rem; color: #BDC3C7; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .regra-real.ok { color: #1B7F4B; }
+        .regra-real.excedeu { color: #C93B2B; }
+        .regra-real.abaixo { color: #806878; }
+        .regra-meta { font-size: 0.72rem; color: #A08A98; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-        .regra-barra-bg { height: 8px; background: #E8E8E8; border-radius: 4px; overflow: hidden; }
+        .regra-barra-bg { height: 8px; background: #EFE2D0; border-radius: 4px; overflow: hidden; }
         .regra-barra-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
-        .regra-barra-fill.essencial-fill { background: #3498DB; }
-        .regra-barra-fill.investimento-fill { background: #C8A45A; }
+        .regra-barra-fill.essencial-fill { background: #2F7DB8; }
+        .regra-barra-fill.investimento-fill { background: #F0B93A; }
         .regra-barra-fill.qualidade-fill { background: #8E44AD; }
-        .regra-barra-fill.excedeu-fill { background: #E74C3C; }
+        .regra-barra-fill.excedeu-fill { background: #C93B2B; }
 
-        .regra-pct-label { font-size: 0.68rem; color: #95A5A6; }
+        .regra-pct-label { font-size: 0.68rem; color: #806878; }
 
         .regra-aviso {
           display: flex; align-items: center; gap: 0.4rem;
-          font-size: 0.68rem; color: #BDC3C7; padding-top: 0.5rem;
-          border-top: 1px solid #F1F2F6;
+          font-size: 0.68rem; color: #A08A98; padding-top: 0.5rem;
+          border-top: 1px solid #F6EBDD;
         }
       `}</style>
     </div>

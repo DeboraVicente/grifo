@@ -99,7 +99,7 @@ export default function ContaPage({ familiaApi, familiaId, meuUid }: ContaPagePr
           <div className="itens-lista">
             {contas.map((c) => (
               <div key={c.id} className="item-row">
-                <div className="item-icone"><Landmark size={16} color="#95A5A6" /></div>
+                <div className="item-icone"><Landmark size={16} color="#806878" /></div>
                 <div className="item-info">
                   <span className="item-nome">{c.nome}</span>
                   <span className="item-sub">{TIPOS_CONTA.find(t => t.value === c.tipo)?.label ?? c.tipo}</span>
@@ -130,7 +130,7 @@ export default function ContaPage({ familiaApi, familiaId, meuUid }: ContaPagePr
           <div className="itens-lista">
             {cartoes.map((c) => (
               <div key={c.id} className="item-row">
-                <div className="item-icone"><CreditCard size={16} color="#95A5A6" /></div>
+                <div className="item-icone"><CreditCard size={16} color="#806878" /></div>
                 <div className="item-info">
                   <span className="item-nome">{c.nome}</span>
                   <span className="item-sub">
@@ -186,64 +186,64 @@ export default function ContaPage({ familiaApi, familiaId, meuUid }: ContaPagePr
         .conta-page { display: flex; flex-direction: column; gap: 1rem; }
 
         .perfil-card {
-          background: #fff; border: 1px solid #F1F2F6; border-radius: 16px;
+          background: #fff; border: 1px solid #F6EBDD; border-radius: 16px;
           padding: 1.25rem; display: flex; align-items: center; gap: 1rem;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+          box-shadow: 0 4px 20px rgba(53,17,46,0.04);
         }
         .perfil-avatar {
           width: 48px; height: 48px; border-radius: 50%;
-          background: rgba(200,164,90,0.15); border: 2px solid rgba(200,164,90,0.3);
-          color: #C8A45A; font-size: 1.2rem; font-weight: 700;
+          background: rgba(240,185,58,0.15); border: 2px solid rgba(240,185,58,0.3);
+          color: #8A5A00; font-size: 1.2rem; font-weight: 700;
           display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         .perfil-info { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-        .perfil-nome { color: #2d3436; font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .perfil-email { color: #95A5A6; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .perfil-nome { color: #35112E; font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .perfil-email { color: #806878; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .btn-sair {
-          background: transparent; border: 1px solid #E0E0E0; color: #95A5A6;
+          background: transparent; border: 1px solid #E8D9C6; color: #806878;
           border-radius: 8px; padding: 0.45rem 0.9rem; font-size: 0.8rem;
           cursor: pointer; transition: all 0.15s; font-family: inherit; flex-shrink: 0;
         }
-        .btn-sair:hover { border-color: #e05c5c; color: #e05c5c; }
+        .btn-sair:hover { border-color: #C93B2B; color: #C93B2B; }
 
         .section-card {
-          background: #fff; border: 1px solid #F1F2F6; border-radius: 16px;
+          background: #fff; border: 1px solid #F6EBDD; border-radius: 16px;
           padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+          box-shadow: 0 4px 20px rgba(53,17,46,0.04);
         }
         .section-header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-        .section-titulo { color: #2d3436; font-size: 0.9rem; font-weight: 700; }
-        .section-desc { color: #95A5A6; font-size: 0.82rem; line-height: 1.5; margin-top: 0.1rem; }
+        .section-titulo { color: #35112E; font-size: 0.9rem; font-weight: 700; }
+        .section-desc { color: #806878; font-size: 0.82rem; line-height: 1.5; margin-top: 0.1rem; }
 
         .btn-add-inline {
-          background: rgba(200,164,90,0.1); color: #C8A45A;
-          border: 1px solid rgba(200,164,90,0.2); border-radius: 8px;
+          background: rgba(240,185,58,0.1); color: #8A5A00;
+          border: 1px solid rgba(240,185,58,0.2); border-radius: 8px;
           padding: 0.4rem 0.8rem; font-size: 0.8rem; font-weight: 700;
           cursor: pointer; transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
           font-family: inherit;
         }
-        .btn-add-inline:hover { background: #C8A45A; color: #fff; }
+        .btn-add-inline:hover { background: #F0B93A; color: #35112E; }
 
         .itens-lista { display: flex; flex-direction: column; gap: 0.4rem; }
         .item-row {
           display: flex; align-items: center; gap: 0.75rem;
-          padding: 0.65rem 0.75rem; background: #F8F9FA; border-radius: 10px;
+          padding: 0.65rem 0.75rem; background: #FFF9EE; border-radius: 10px;
         }
         .item-icone { display: flex; align-items: center; flex-shrink: 0; }
         .item-info { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-        .item-nome { color: #2d3436; font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .item-sub { color: #95A5A6; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .item-nome { color: #35112E; font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .item-sub { color: #806878; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .btn-editar-item, .btn-remover-item {
           background: transparent; border: none; cursor: pointer; padding: 0.3rem;
           border-radius: 6px; display: flex; align-items: center; transition: color 0.15s; flex-shrink: 0;
-          color: #BDC3C7;
+          color: #A08A98;
         }
-        .btn-editar-item:hover { color: #C8A45A; }
-        .btn-remover-item:hover { color: #e05c5c; }
+        .btn-editar-item:hover { color: #8A5A00; }
+        .btn-remover-item:hover { color: #C93B2B; }
 
         .feedback { font-size: 0.82rem; padding: 0.5rem 0.75rem; border-radius: 8px; }
-        .feedback.ok { background: rgba(92,184,92,0.1); color: #27ae60; }
-        .feedback.erro { background: rgba(224,92,92,0.1); color: #e05c5c; }
+        .feedback.ok { background: rgba(92,184,92,0.1); color: #1B7F4B; }
+        .feedback.erro { background: rgba(224,92,92,0.1); color: #C93B2B; }
 
       `}</style>
     </div>

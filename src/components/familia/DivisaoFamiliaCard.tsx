@@ -70,31 +70,31 @@ export default function DivisaoFamiliaCard({ divisao, mes, ano, meuUid }: Props)
 
       <style>{`
         .divisao-card {
-          background: #FFFFFF; border: 1px solid #F1F2F6; border-radius: 16px;
+          background: #FFFFFF; border: 1px solid #F6EBDD; border-radius: 16px;
           padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.85rem;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+          box-shadow: 0 4px 12px rgba(53,17,46,0.03);
         }
         .divisao-head { display: flex; gap: 0.65rem; align-items: flex-start; }
         .divisao-icone {
           width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
-          background: rgba(200,164,90,0.12); color: #C8A45A;
+          background: rgba(240,185,58,0.12); color: #8A5A00;
           display: flex; align-items: center; justify-content: center;
         }
-        .divisao-titulo { margin: 0; font-size: 0.92rem; font-weight: 700; color: #2D3436; }
-        .divisao-sub { margin: 0.15rem 0 0; font-size: 0.76rem; color: #95A5A6; line-height: 1.4; }
+        .divisao-titulo { margin: 0; font-size: 0.92rem; font-weight: 700; color: #35112E; }
+        .divisao-sub { margin: 0.15rem 0 0; font-size: 0.76rem; color: #806878; line-height: 1.4; }
         .divisao-membros { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; }
-        .divisao-membro { background: #F8F9FA; border-radius: 12px; padding: 0.7rem 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+        .divisao-membro { background: #FFF9EE; border-radius: 12px; padding: 0.7rem 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
         .divisao-membro-topo { display: flex; justify-content: space-between; gap: 0.5rem; }
-        .divisao-nome { font-size: 0.85rem; font-weight: 700; color: #2D3436; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .divisao-pct { font-size: 0.8rem; font-weight: 700; color: #C8A45A; }
-        .divisao-barra { height: 5px; background: #ECEFF1; border-radius: 3px; overflow: hidden; }
-        .divisao-barra > div { height: 100%; background: #C8A45A; border-radius: 3px; }
-        .divisao-valores { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.74rem; color: #95A5A6; flex-wrap: wrap; }
-        .divisao-valores strong { color: #2D3436; font-variant-numeric: tabular-nums; }
+        .divisao-nome { font-size: 0.85rem; font-weight: 700; color: #35112E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .divisao-pct { font-size: 0.8rem; font-weight: 700; color: #8A5A00; }
+        .divisao-barra { height: 5px; background: #F1E4D3; border-radius: 3px; overflow: hidden; }
+        .divisao-barra > div { height: 100%; background: #F0B93A; border-radius: 3px; }
+        .divisao-valores { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.74rem; color: #806878; flex-wrap: wrap; }
+        .divisao-valores strong { color: #35112E; font-variant-numeric: tabular-nums; }
         .divisao-acertos { display: flex; flex-direction: column; gap: 0.4rem; }
         .divisao-acerto {
           display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
-          background: #FFF8EC; color: #8A6A2B; border-radius: 10px;
+          background: #FFF8EC; color: #8A5A00; border-radius: 10px;
           padding: 0.6rem 0.75rem; font-size: 0.82rem; font-weight: 600;
         }
         .divisao-acerto strong { margin-left: auto; font-variant-numeric: tabular-nums; }

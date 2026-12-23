@@ -11,7 +11,7 @@ interface Props {
   ano: number
 }
 
-const CORES = ['#C8A45A', '#E74C3C', '#3498DB', '#2ECC71', '#9B59B6', '#F39C12', '#1ABC9C', '#E67E22', '#95A5A6']
+const CORES = ['#F0B93A', '#C93B2B', '#2F7DB8', '#1B7F4B', '#9B59B6', '#F39C12', '#1ABC9C', '#E67E22', '#806878']
 
 export default function RelatorioCategoria({ despesas, userId, mes, ano }: Props) {
   const dados = calcRelatorioPorCategoria(despesas, userId, mes, ano)
@@ -71,11 +71,11 @@ export default function RelatorioCategoria({ despesas, userId, mes, ano }: Props
       <style>{`
         .chart-wrap { margin-bottom: 1.25rem; }
         .cat-tabela { display: flex; flex-direction: column; gap: 0.5rem; }
-        .cat-header { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; padding: 0 0.75rem; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #95A5A6; }
-        .cat-row { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center; padding: 0.65rem 0.75rem; background: #F8F9FA; border-radius: 10px; }
+        .cat-header { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; padding: 0 0.75rem; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #806878; }
+        .cat-row { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center; padding: 0.65rem 0.75rem; background: #FFF9EE; border-radius: 10px; }
         .cat-nome { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
-        .cat-valor { font-size: 0.85rem; font-weight: 700; color: #2D3436; }
-        .cat-pct { font-size: 0.8rem; font-weight: 600; color: #95A5A6; min-width: 36px; text-align: right; }
+        .cat-valor { font-size: 0.85rem; font-weight: 700; color: #35112E; }
+        .cat-pct { font-size: 0.8rem; font-weight: 600; color: #806878; min-width: 36px; text-align: right; }
       `}</style>
     </div>
   )

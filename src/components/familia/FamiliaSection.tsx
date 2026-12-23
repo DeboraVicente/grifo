@@ -125,26 +125,26 @@ export default function FamiliaSection({ ownerUid, meuUid, membros, conviteExpir
         .familia-section { display: flex; flex-direction: column; gap: 1rem; }
 
         .section-titulo { display: flex; align-items: center; gap: 0.5rem; }
-        .section-titulo h2 { font-size: 1rem; font-weight: 700; color: #2D3436; margin: 0; }
-        .section-titulo svg { color: #C8A45A; }
+        .section-titulo h2 { font-size: 1rem; font-weight: 700; color: #35112E; margin: 0; }
+        .section-titulo svg { color: #8A5A00; }
 
         .membros-lista { display: flex; flex-direction: column; gap: 0.5rem; }
         .membro-item {
           display: flex; align-items: center; gap: 0.75rem;
-          background: #F8F9FA; border-radius: 12px; padding: 0.75rem 1rem;
+          background: #FFF9EE; border-radius: 12px; padding: 0.75rem 1rem;
         }
         .membro-avatar {
           width: 36px; height: 36px; border-radius: 50%;
-          background: #ECEFF1; display: flex; align-items: center; justify-content: center;
-          font-weight: 700; font-size: 0.95rem; color: #636E72; flex-shrink: 0;
+          background: #F1E4D3; display: flex; align-items: center; justify-content: center;
+          font-weight: 700; font-size: 0.95rem; color: #6B4F63; flex-shrink: 0;
         }
         .membro-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
-        .membro-nome { font-size: 0.88rem; font-weight: 600; color: #2D3436; }
-        .membro-email { font-size: 0.75rem; color: #95A5A6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .membro-nome { font-size: 0.88rem; font-weight: 600; color: #35112E; }
+        .membro-email { font-size: 0.75rem; color: #806878; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .badge-dono {
           display: flex; align-items: center; gap: 3px;
-          background: rgba(200,164,90,0.12); color: #C8A45A;
+          background: rgba(240,185,58,0.12); color: #8A5A00;
           border-radius: 6px; padding: 0.2rem 0.5rem;
           font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
         }
@@ -153,45 +153,45 @@ export default function FamiliaSection({ ownerUid, meuUid, membros, conviteExpir
 
         .btn-convidar {
           display: flex; align-items: center; gap: 0.5rem; justify-content: center;
-          background: #C8A45A; color: #FFF; border: none; border-radius: 12px;
+          background: #F0B93A; color: #35112E; border: none; border-radius: 12px;
           padding: 0.85rem 1.25rem; font-size: 0.88rem; font-weight: 700;
           cursor: pointer; font-family: inherit; transition: background 0.15s;
         }
-        .btn-convidar:hover:not(:disabled) { background: #B8944A; }
+        .btn-convidar:hover:not(:disabled) { background: #D99A1C; }
         .btn-convidar:disabled { opacity: 0.5; }
 
         .link-preview {
-          background: #F1F2F6; border-radius: 10px; padding: 0.75rem;
-          font-size: 0.72rem; color: #636E72; word-break: break-all; line-height: 1.5;
+          background: #F6EBDD; border-radius: 10px; padding: 0.75rem;
+          font-size: 0.72rem; color: #6B4F63; word-break: break-all; line-height: 1.5;
         }
 
         .btn-copiar {
           display: flex; align-items: center; gap: 0.5rem; justify-content: center;
-          border: 1.5px solid #C8A45A; color: #C8A45A; background: none;
+          border: 1.5px solid #F0B93A; color: #8A5A00; background: none;
           border-radius: 10px; padding: 0.7rem; font-size: 0.85rem; font-weight: 700;
           cursor: pointer; font-family: inherit; transition: all 0.15s;
         }
-        .btn-copiar.copiado { background: rgba(200,164,90,0.1); }
+        .btn-copiar.copiado { background: rgba(240,185,58,0.1); }
 
         .convite-acoes { display: flex; gap: 0.5rem; }
         .convite-acoes .btn-copiar { flex: 1; }
         .badge-voce {
-          background: #F1F2F6; color: #636E72; border-radius: 6px; padding: 0.2rem 0.5rem;
+          background: #F6EBDD; color: #6B4F63; border-radius: 6px; padding: 0.2rem 0.5rem;
           font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
         }
         .btn-remover-membro {
           display: flex; align-items: center; justify-content: center;
           width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
-          border: none; background: none; color: #95A5A6; cursor: pointer;
+          border: none; background: none; color: #806878; cursor: pointer;
         }
-        .btn-remover-membro:hover:not(:disabled) { background: #FDECEC; color: #D63031; }
+        .btn-remover-membro:hover:not(:disabled) { background: #FDECEC; color: #C93B2B; }
         .btn-remover-membro:disabled { opacity: 0.4; }
 
-        .convite-obs { font-size: 0.72rem; color: #95A5A6; margin: 0; text-align: center; }
+        .convite-obs { font-size: 0.72rem; color: #806878; margin: 0; text-align: center; }
 
         .btn-sair-familia {
           display: flex; align-items: center; gap: 0.5rem; justify-content: center;
-          border: 1px solid #FDCECE; color: #D63031; background: none;
+          border: 1px solid #FDCECE; color: #C93B2B; background: none;
           border-radius: 12px; padding: 0.75rem; font-size: 0.85rem; font-weight: 600;
           cursor: pointer; font-family: inherit;
         }

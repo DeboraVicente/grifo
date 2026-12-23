@@ -16,20 +16,20 @@ export function BotaoGerenciarConta({ onAbrir }: { onAbrir: () => void }) {
       <style>{`
         .gc-atalho {
           display: flex; align-items: center; gap: 0.85rem; width: 100%; text-align: left;
-          background: #fff; border: 1px solid #F1F2F6; border-radius: 16px;
+          background: #fff; border: 1px solid #F6EBDD; border-radius: 16px;
           padding: 1rem 1.25rem; cursor: pointer; font-family: inherit;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: border-color 0.15s;
+          box-shadow: 0 4px 20px rgba(53,17,46,0.04); transition: border-color 0.15s;
         }
-        .gc-atalho:hover { border-color: rgba(200,164,90,0.4); }
+        .gc-atalho:hover { border-color: rgba(240,185,58,0.4); }
         .gc-atalho-icone {
           width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-          background: rgba(200,164,90,0.12); color: #C8A45A;
+          background: rgba(240,185,58,0.12); color: #8A5A00;
           display: flex; align-items: center; justify-content: center;
         }
         .gc-atalho-texto { flex: 1; display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
-        .gc-atalho-titulo { color: #2D3436; font-size: 0.9rem; font-weight: 700; }
-        .gc-atalho-sub { color: #95A5A6; font-size: 0.78rem; }
-        .gc-atalho-seta { color: #BDC3C7; flex-shrink: 0; }
+        .gc-atalho-titulo { color: #35112E; font-size: 0.9rem; font-weight: 700; }
+        .gc-atalho-sub { color: #806878; font-size: 0.78rem; }
+        .gc-atalho-seta { color: #A08A98; flex-shrink: 0; }
       `}</style>
     </button>
   )
@@ -56,21 +56,21 @@ export default function GerenciarConta({ user, onVoltar }: { user: User; onVolta
         .gc-topo { display: flex; align-items: center; gap: 0.75rem; }
         .gc-voltar {
           width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-          border: 1px solid #F1F2F6; background: #fff; color: #2D3436;
+          border: 1px solid #F6EBDD; background: #fff; color: #35112E;
           display: flex; align-items: center; justify-content: center; cursor: pointer;
         }
-        .gc-voltar:hover { border-color: #C8A45A; color: #C8A45A; }
+        .gc-voltar:hover { border-color: #F0B93A; color: #8A5A00; }
         .gc-topo-texto { display: flex; flex-direction: column; min-width: 0; }
-        .gc-titulo { margin: 0; font-size: 1.05rem; font-weight: 800; color: #2D3436; }
-        .gc-email { font-size: 0.78rem; color: #95A5A6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .gc-titulo { margin: 0; font-size: 1.05rem; font-weight: 800; color: #35112E; }
+        .gc-email { font-size: 0.78rem; color: #806878; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
         /* Campos das seções de senha e exclusão */
         .field-input {
-          flex: 1; width: 100%; background: #F8F9FA; border: 1px solid #F1F2F6; border-radius: 12px;
-          color: #2D3436; padding: 0.75rem 1rem; font-size: 0.92rem;
+          flex: 1; width: 100%; background: #FFF9EE; border: 1px solid #F6EBDD; border-radius: 12px;
+          color: #35112E; padding: 0.75rem 1rem; font-size: 0.92rem;
           outline: none; transition: all 0.2s; font-family: inherit;
         }
-        .field-input:focus { border-color: #C8A45A; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(200,164,90,0.05); }
+        .field-input:focus { border-color: #F0B93A; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(240,185,58,0.05); }
       `}</style>
     </>
   )

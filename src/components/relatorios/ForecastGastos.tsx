@@ -51,23 +51,23 @@ export default function ForecastGastos({ despesas, receitas, userId, caixinhas =
               <AreaChart data={chartData} margin={{ top: 5, right: 10, left: 10, bottom: 5 }}>
                 <defs>
                   <linearGradient id="gradReceitas" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2ECC71" stopOpacity={0.2} />
-                    <stop offset="95%" stopColor="#2ECC71" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#1B7F4B" stopOpacity={0.2} />
+                    <stop offset="95%" stopColor="#1B7F4B" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="gradGastos" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#E74C3C" stopOpacity={0.2} />
-                    <stop offset="95%" stopColor="#E74C3C" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#C93B2B" stopOpacity={0.2} />
+                    <stop offset="95%" stopColor="#C93B2B" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#F1F2F6" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F6EBDD" />
                 <XAxis dataKey="nome" tick={{ fontSize: 11 }} />
                 <YAxis tick={{ fontSize: 11 }} tickFormatter={fmtEixo} width={70} />
                 <Tooltip formatter={(v) => fmt(Number(v))} />
                 <Legend />
-                <ReferenceLine y={0} stroke="#E0E0E0" />
-                <Area type="monotone" dataKey="Receitas" stroke="#2ECC71" fill="url(#gradReceitas)" strokeWidth={2} dot={{ r: 3 }} />
-                <Area type="monotone" dataKey="Gastos" stroke="#E74C3C" fill="url(#gradGastos)" strokeWidth={2} dot={{ r: 3 }} />
-                <Area type="monotone" dataKey="Guardado" stroke="#3498DB" fill="none" strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} />
+                <ReferenceLine y={0} stroke="#E8D9C6" />
+                <Area type="monotone" dataKey="Receitas" stroke="#1B7F4B" fill="url(#gradReceitas)" strokeWidth={2} dot={{ r: 3 }} />
+                <Area type="monotone" dataKey="Gastos" stroke="#C93B2B" fill="url(#gradGastos)" strokeWidth={2} dot={{ r: 3 }} />
+                <Area type="monotone" dataKey="Guardado" stroke="#2F7DB8" fill="none" strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -96,25 +96,25 @@ export default function ForecastGastos({ despesas, receitas, userId, caixinhas =
       )}
 
       <style>{`
-        .ft-guardado { font-size: 0.8rem; color: #3498DB; font-weight: 600; font-variant-numeric: tabular-nums; }
-        .forecast-aviso { font-size: 0.8rem; color: #95A5A6; margin-bottom: 1.25rem; line-height: 1.5; }
+        .ft-guardado { font-size: 0.8rem; color: #2F7DB8; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .forecast-aviso { font-size: 0.8rem; color: #806878; margin-bottom: 1.25rem; line-height: 1.5; }
         .chart-wrap { margin-bottom: 1.25rem; }
         .forecast-tabela { display: flex; flex-direction: column; gap: 0.4rem; }
         .ft-header {
           display: grid; grid-template-columns: 1.1fr 1fr 1fr 1.1fr 1fr; gap: 0.5rem;
           padding: 0 0.75rem; font-size: 0.65rem; font-weight: 700;
-          text-transform: uppercase; letter-spacing: 0.06em; color: #95A5A6;
+          text-transform: uppercase; letter-spacing: 0.06em; color: #806878;
         }
         .ft-row {
           display: grid; grid-template-columns: 1.1fr 1fr 1fr 1.1fr 1fr; gap: 0.5rem;
           align-items: center; padding: 0.65rem 0.75rem;
-          background: #F8F9FA; border-radius: 10px;
+          background: #FFF9EE; border-radius: 10px;
         }
-        .ft-mes { font-size: 0.82rem; font-weight: 700; color: #2D3436; }
-        .ft-receita { font-size: 0.8rem; color: #2ECC71; font-weight: 600; font-variant-numeric: tabular-nums; }
-        .ft-gasto { font-size: 0.8rem; color: #E74C3C; font-weight: 600; font-variant-numeric: tabular-nums; }
-        .ft-saldo-pos { font-size: 0.8rem; color: #2ECC71; font-weight: 700; font-variant-numeric: tabular-nums; }
-        .ft-saldo-neg { font-size: 0.8rem; color: #E74C3C; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .ft-mes { font-size: 0.82rem; font-weight: 700; color: #35112E; }
+        .ft-receita { font-size: 0.8rem; color: #1B7F4B; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .ft-gasto { font-size: 0.8rem; color: #C93B2B; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .ft-saldo-pos { font-size: 0.8rem; color: #1B7F4B; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .ft-saldo-neg { font-size: 0.8rem; color: #C93B2B; font-weight: 700; font-variant-numeric: tabular-nums; }
 
         @media (max-width: 500px) {
           .ft-header, .ft-row { grid-template-columns: 1fr 1fr 1fr; }

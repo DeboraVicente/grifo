@@ -35,7 +35,7 @@ export default function TabelaPrevistos({ previstos, onReservar, onConcluir, onE
           <ResumoMobile itens={[
             { label: 'Estimado', valor: fmtBRL(totais.estimado) },
             { label: 'Reservado', valor: fmtBRL(totais.reservado) },
-            { label: 'No mês', valor: fmtBRL(totais.pendenteMes), cor: '#C8A45A', destaque: true },
+            { label: 'No mês', valor: fmtBRL(totais.pendenteMes), cor: '#8A5A00', destaque: true },
           ]} />
         )}
         <ListaMobile
@@ -45,7 +45,7 @@ export default function TabelaPrevistos({ previstos, onReservar, onConcluir, onE
               const r = resumir(g)
               return {
                 id: g.id,
-                icone: <CategoryIcon categoria={g.categoria} size={18} color="#636e72" />,
+                icone: <CategoryIcon categoria={g.categoria} size={18} color="#6B4F63" />,
                 titulo: g.nome,
                 detalhes: [fmtData(g.proximaData), descreverPrazo(r.dias)],
                 valor: fmtBRL(g.valorEstimado),
@@ -79,9 +79,9 @@ export default function TabelaPrevistos({ previstos, onReservar, onConcluir, onE
         <style>{`
           .tp-mobile { display: flex; flex-direction: column; gap: 0.85rem; }
           .tp-m-prog { display: flex; flex-direction: column; gap: 3px; }
-          .tp-mobile .tp-barra { display: block; height: 5px; background: #ECEFF1; border-radius: 3px; overflow: hidden; }
-          .tp-mobile .tp-barra > span { display: block; height: 100%; background: #C8A45A; border-radius: 3px; }
-          .tp-mobile .tp-sub { font-size: 0.72rem; color: #95A5A6; }
+          .tp-mobile .tp-barra { display: block; height: 5px; background: #F1E4D3; border-radius: 3px; overflow: hidden; }
+          .tp-mobile .tp-barra > span { display: block; height: 100%; background: #F0B93A; border-radius: 3px; }
+          .tp-mobile .tp-sub { font-size: 0.72rem; color: #806878; }
           .tp-status { display: inline-block; font-size: 0.66rem; font-weight: 700; border-radius: 6px; padding: 0.15rem 0.45rem; white-space: nowrap; }
           .tp-status.em-dia { background: rgba(39,174,96,0.1); color: #1E8449; }
           .tp-status.chegando { background: rgba(230,126,34,0.12); color: #B9690F; }
@@ -113,7 +113,7 @@ export default function TabelaPrevistos({ previstos, onReservar, onConcluir, onE
                 <tr key={g.id}>
                   <td>
                     <div className="tp-desc">
-                      <span className="tp-icone"><CategoryIcon categoria={g.categoria} size={16} color="#636e72" /></span>
+                      <span className="tp-icone"><CategoryIcon categoria={g.categoria} size={16} color="#6B4F63" /></span>
                       <span className="tp-desc-info">
                         <span className="tp-nome">{g.nome}</span>
                         <span className="tp-sub">{descreverIntervalo(g.intervaloMeses)}</span>
@@ -156,44 +156,44 @@ export default function TabelaPrevistos({ previstos, onReservar, onConcluir, onE
       </div>
 
       <style>{`
-        .tp-wrap { background: #fff; border: 1px solid #F1F2F6; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .tp-wrap { background: #fff; border: 1px solid #F6EBDD; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(53,17,46,0.03); }
         .tp-scroll { overflow-x: auto; }
         .tp-tabela { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        .tp-tabela thead tr { background: #F8F9FA; border-bottom: 1px solid #F1F2F6; }
+        .tp-tabela thead tr { background: #FFF9EE; border-bottom: 1px solid #F6EBDD; }
         .tp-tabela th {
-          padding: 0.85rem 1rem; color: #95A5A6; font-size: 0.68rem; font-weight: 700;
+          padding: 0.85rem 1rem; color: #806878; font-size: 0.68rem; font-weight: 700;
           letter-spacing: 0.05em; text-transform: uppercase; text-align: left; white-space: nowrap;
         }
-        .tp-tabela tbody tr { border-bottom: 1px solid #F8F9FA; }
-        .tp-tabela tbody tr:hover { background: #FAFBFC; }
-        .tp-tabela td { padding: 0.85rem 1rem; vertical-align: middle; color: #636E72; }
+        .tp-tabela tbody tr { border-bottom: 1px solid #FFF9EE; }
+        .tp-tabela tbody tr:hover { background: #FFFBF3; }
+        .tp-tabela td { padding: 0.85rem 1rem; vertical-align: middle; color: #6B4F63; }
         .tp-tabela .tp-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
         .tp-desc { display: flex; align-items: center; gap: 0.75rem; }
-        .tp-icone { width: 32px; height: 32px; background: #F8F9FA; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .tp-icone { width: 32px; height: 32px; background: #FFF9EE; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .tp-desc-info { display: flex; flex-direction: column; min-width: 0; }
-        .tp-nome { font-weight: 600; color: #2D3436; font-size: 0.88rem; }
-        .tp-sub { display: block; font-size: 0.72rem; color: #95A5A6; white-space: nowrap; }
-        .tp-data { display: block; color: #2D3436; font-weight: 600; white-space: nowrap; }
-        .tp-valor { font-weight: 700; color: #2D3436; }
+        .tp-nome { font-weight: 600; color: #35112E; font-size: 0.88rem; }
+        .tp-sub { display: block; font-size: 0.72rem; color: #806878; white-space: nowrap; }
+        .tp-data { display: block; color: #35112E; font-weight: 600; white-space: nowrap; }
+        .tp-valor { font-weight: 700; color: #35112E; }
         .tp-col-res { min-width: 130px; }
-        .tp-barra { height: 6px; background: #ECEFF1; border-radius: 3px; overflow: hidden; margin-bottom: 0.3rem; }
-        .tp-barra > div { height: 100%; background: #C8A45A; border-radius: 3px; }
+        .tp-barra { height: 6px; background: #F1E4D3; border-radius: 3px; overflow: hidden; margin-bottom: 0.3rem; }
+        .tp-barra > div { height: 100%; background: #F0B93A; border-radius: 3px; }
         .tp-status { display: inline-block; font-size: 0.7rem; font-weight: 700; border-radius: 6px; padding: 0.2rem 0.5rem; white-space: nowrap; }
         .tp-status.em-dia { background: rgba(39,174,96,0.1); color: #1E8449; }
         .tp-status.chegando { background: rgba(230,126,34,0.12); color: #B9690F; }
         .tp-status.atrasado { background: rgba(231,76,60,0.1); color: #C0392B; }
         .tp-acoes { display: flex; gap: 0.15rem; justify-content: flex-end; }
-        .tp-acoes button { background: none; border: none; color: #BDC3C7; cursor: pointer; padding: 0.35rem; border-radius: 6px; display: flex; }
-        .tp-acoes button:hover { color: #C8A45A; background: #F8F9FA; }
-        .tp-acoes button.del:hover { color: #E74C3C; }
-        .tp-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; border-top: 1px solid #F1F2F6; flex-wrap: wrap; }
-        .tp-contagem { font-size: 0.78rem; color: #95A5A6; }
+        .tp-acoes button { background: none; border: none; color: #A08A98; cursor: pointer; padding: 0.35rem; border-radius: 6px; display: flex; }
+        .tp-acoes button:hover { color: #8A5A00; background: #FFF9EE; }
+        .tp-acoes button.del:hover { color: #C93B2B; }
+        .tp-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; border-top: 1px solid #F6EBDD; flex-wrap: wrap; }
+        .tp-contagem { font-size: 0.78rem; color: #806878; }
         .tp-subtotais { display: flex; gap: 1.5rem; }
         .tp-subtotal { display: flex; flex-direction: column; align-items: flex-end; }
-        .tp-subtotal span { font-size: 0.65rem; color: #95A5A6; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-        .tp-subtotal strong { font-size: 0.9rem; color: #2D3436; font-variant-numeric: tabular-nums; }
-        .tp-subtotal.destaque { border-left: 1px solid #F1F2F6; padding-left: 1.5rem; }
-        .tp-subtotal.destaque strong { color: #C8A45A; }
+        .tp-subtotal span { font-size: 0.65rem; color: #806878; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+        .tp-subtotal strong { font-size: 0.9rem; color: #35112E; font-variant-numeric: tabular-nums; }
+        .tp-subtotal.destaque { border-left: 1px solid #F6EBDD; padding-left: 1.5rem; }
+        .tp-subtotal.destaque strong { color: #8A5A00; }
         @media (max-width: 640px) {
           .tp-col-res, .tp-col-mes, .tp-col-status { display: none; }
           .tp-subtotais { gap: 0.75rem; }

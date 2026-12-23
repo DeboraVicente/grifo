@@ -53,23 +53,23 @@ export default function Modal({ titulo, onFechar, children }: Props) {
           max-height: calc(94vh - var(--safe-top));
           overflow-y: auto;
           overscroll-behavior: contain;
-          box-shadow: 0 -10px 40px rgba(0,0,0,0.12);
+          box-shadow: 0 -10px 40px rgba(53,17,46,0.12);
           padding-bottom: var(--safe-bottom);
           animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .modal-alca {
           width: 38px; height: 5px; border-radius: 3px;
-          background: #DFE4EA; margin: 8px auto 0;
+          background: #E3D3C4; margin: 8px auto 0;
         }
         .modal-header {
           position: sticky; top: 0; background: #FFF; z-index: 1;
           display: flex; align-items: center; justify-content: space-between;
           padding: 0.75rem 1.25rem 0.75rem;
-          border-bottom: 1px solid #F1F2F6;
+          border-bottom: 1px solid #F6EBDD;
         }
-        .modal-titulo { font-size: 1.05rem; font-weight: 700; color: #2D3436; letter-spacing: -0.01em; }
+        .modal-titulo { font-size: 1.05rem; font-weight: 700; color: #35112E; letter-spacing: -0.01em; }
         .modal-close {
-          background: #F1F2F6; border: none; color: #636E72;
+          background: #F6EBDD; border: none; color: #6B4F63;
           width: 32px; height: 32px; border-radius: 50%;
           display: flex; align-items: center; justify-content: center; cursor: pointer;
         }

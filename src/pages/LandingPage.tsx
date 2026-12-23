@@ -1,7 +1,12 @@
-import '@fontsource-variable/rethink-sans'
-import { ArrowRight, CreditCard, Lock, Plus, Users } from 'lucide-react'
+import { useRef, type CSSProperties, type ReactNode } from 'react'
+import { ArrowRight, CalendarClock, Plus } from 'lucide-react'
 import GrifoMascote from '../components/landing/GrifoMascote'
 import CalculadoraDivisao from '../components/landing/CalculadoraDivisao'
+import QuemVe from '../components/landing/QuemVe'
+import { useCenasVivas, useRolagem } from '../components/landing/rolagem'
+import { soltarMoedas } from '../lib/movimento'
+import moeda from '../assets/landing/moeda.webp'
+import bau from '../assets/landing/bau.webp'
 import telaFamilia from '../assets/landing/familia.webp'
 import telaPrevistos from '../assets/landing/previstos.webp'
 import telaCaixinhas from '../assets/landing/caixinhas.webp'
@@ -25,22 +30,76 @@ const DUVIDAS = [
   { p: 'E se eu quiser sair?', r: 'Você exclui a conta dentro do próprio app, na tela Conta, confirmando com a sua senha.' },
 ]
 
-function Celular({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+interface Cena {
+  id: string
+  cor: string
+  /** De onde a cena entra: rasga de baixo, da direita, ou tomba inclinada */
+  entra: 'baixo' | 'direita' | 'tomba'
+  titulo: string
+  texto: string
+  tela: string
+  alt: string
+  altura: number
+  enfeite: ReactNode
+}
+
+function Moeda({ className = '' }: { className?: string }) {
   return (
-    <div className={`lp-celular ${className}`}>
-      <img src={src} alt={alt} width={640} height={1280} loading="lazy" />
-    </div>
+    <button type="button" className={`lp-moeda ${className}`} aria-label="Moeda do grifo" onClick={(e) => soltarMoedas(e.currentTarget, 8)}>
+      <img src={moeda} alt="" width={448} height={539} />
+    </button>
   )
 }
 
+const CENAS: Cena[] = [
+  {
+    id: 'divisao', cor: 'lp-ouro', entra: 'baixo', titulo: 'Quem ganha mais, paga mais',
+    texto: 'As despesas da família são divididas na proporção da renda. No fim do mês, o Grifo mostra quem transfere quanto para quem.',
+    tela: telaFamilia, altura: 2051, alt: 'Divisão da família: Marina com 60%, Caio com 40%, e Caio transfere R$ 228 para Marina',
+    enfeite: <><Moeda className="lp-e1" /><Moeda className="lp-e2 lp-mini" /></>,
+  },
+  {
+    id: 'planejar', cor: 'lp-coral', entra: 'direita', titulo: 'O IPVA não chega mais de surpresa',
+    texto: 'Imposto, revisão, dentista. O Grifo calcula quanto reservar por mês e avisa quando a data está perto.',
+    tela: telaPrevistos, altura: 1280, alt: 'Gastos previstos: IPVA, troca de óleo e dentista, com o valor já reservado',
+    enfeite: <><span className="lp-aviso lp-e1"><CalendarClock size={20} />IPVA em 28 dias</span><span className="lp-aviso lp-e2">Dentista: R$ 33 por mês</span></>,
+  },
+  {
+    id: 'caixinhas', cor: 'lp-creme', entra: 'tomba', titulo: 'Cada plano na sua caixinha',
+    texto: 'Viagem, reserva de emergência, notebook novo. Defina a meta e veja quanto falta.',
+    tela: telaCaixinhas, altura: 1280, alt: 'Caixinhas de viagem, reserva de emergência e notebook com barras de progresso',
+    enfeite: (
+      <button type="button" className="lp-bau lp-e1" aria-label="Baú do tesouro" onClick={(e) => soltarMoedas(e.currentTarget, 22)}>
+        <img src={bau} alt="" width={548} height={577} />
+      </button>
+    ),
+  },
+  {
+    id: 'projecao', cor: 'lp-uva', entra: 'baixo', titulo: 'Os próximos seis meses, hoje',
+    texto: 'Parcelas, contas fixas e previstos entram na projeção antes de chegarem na sua conta.',
+    tela: telaProjecao, altura: 1641, alt: 'Gráfico de projeção com gastos, receitas e valor guardado, e o saldo de cada mês',
+    enfeite: <GrifoMascote className="lp-empoleirado" />,
+  },
+  {
+    id: 'cartoes', cor: 'lp-ouro', entra: 'direita', titulo: 'O limite que ainda é seu',
+    texto: 'Veja quanto do cartão já está comprometido com parcelas e qual é o melhor dia para comprar.',
+    tela: telaCartoes, altura: 1280, alt: 'Cartão com limite de R$ 5.000 e R$ 1.500 disponíveis',
+    enfeite: <><div className="lp-cartao lp-e1" aria-hidden="true"><img src="/favicon.svg" alt="" width={44} height={44} /><b>R$ 1.500 livres</b><span>Melhor dia: 7</span></div><Moeda className="lp-e2 lp-mini" /></>,
+  },
+]
+
 export default function LandingPage() {
+  const raiz = useRef<HTMLDivElement>(null)
+  const vivas = useCenasVivas()
+  useRolagem(raiz, vivas)
+
   return (
-    <div className="lp" id="topo">
+    <div className={`lp ${vivas ? 'lp-viva' : ''}`} id="topo" ref={raiz}>
       <a className="lp-pular" href="#conteudo">Pular para o conteúdo</a>
 
-      <header className="lp-topo lp-uva">
-        <div className="lp-miolo">
-          <a className="lp-marca" href="#topo"><img src="/favicon.svg" alt="" width={42} height={42} />Grifo</a>
+      <header className="lp-topo">
+        <div className="lp-barra-topo">
+          <a className="lp-marca" href="#topo"><img src="/icons/icon.svg" alt="" width={40} height={40} />Grifo</a>
           <nav aria-label="Seções">{LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>
           <a className="lp-entrar" href="#entrar">Entrar</a>
           <a className="lp-btn lp-btn-topo" href="#criar-conta">Criar conta</a>
@@ -48,77 +107,67 @@ export default function LandingPage() {
       </header>
 
       <main id="conteudo">
-        <section className="lp-hero lp-uva">
-          <div className="lp-miolo lp-duas">
-            <div className="lp-texto">
-              <h1>As contas da casa, divididas do jeito justo</h1>
-              <p>Despesas, cartões, parcelas e metas em um só lugar. Para você e para quem mora com você.</p>
-              <div className="lp-acoes">
-                <a className="lp-btn" href="#criar-conta">Criar conta grátis</a>
-                <a className="lp-link" href="#divisao">Ver como funciona</a>
+        <section className="lp-abertura" data-abertura>
+          <div className="lp-fixo lp-uva">
+            <div className="lp-sol" />
+            <div className="lp-miolo">
+              <div className="lp-texto lp-chamada">
+                <h1>As contas da casa, divididas do jeito justo</h1>
+                <p>Despesas, cartões, parcelas e metas em um só lugar. Para você e para quem mora com você.</p>
+                <div className="lp-acoes">
+                  <a className="lp-btn" href="#criar-conta">Criar conta grátis</a>
+                  <a className="lp-link" href="#divisao">Ver como funciona</a>
+                </div>
               </div>
-              <p className="lp-nota">Sem cartão de crédito. Sem conectar o banco.</p>
             </div>
-            <div className="lp-palco">
-              <div className="lp-disco" />
-              <GrifoMascote className="lp-mascote" alt="Grifo, criatura com cabeça e asas de águia e corpo de leão, sentado sobre moedas de ouro" />
-            </div>
+            <p className="lp-frase">O guardião do dinheiro da casa</p>
+            <div className="lp-grifo"><GrifoMascote /></div>
+            <div className="lp-medalha"><Moeda /></div>
           </div>
         </section>
 
-        <section className="lp-secao lp-ouro lp-rasgo" id="divisao">
+        <section className="lp-palco" data-palco style={{ '--n': CENAS.length } as CSSProperties}>
+          <div className="lp-fixo">
+            {CENAS.map((c) => (
+              <article key={c.titulo} className={`lp-cena ${c.cor}`} data-cena data-entra={c.entra}>
+                <div className="lp-janela">
+                  <div className="lp-dentro">
+                    <div className="lp-miolo">
+                      <div className="lp-texto"><h2>{c.titulo}</h2><p>{c.texto}</p></div>
+                      <div className="lp-mostra">
+                        <div className="lp-disco" />
+                        <div className="lp-celular">
+                          <div><img src={c.tela} alt={c.alt} width={640} height={c.altura} /></div>
+                        </div>
+                        {c.enfeite}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          {CENAS.map((c, i) => <span key={c.id} id={c.id} className="lp-ancora" style={{ '--i': i } as CSSProperties} />)}
+        </section>
+
+        <section className="lp-secao lp-coral lp-rasgo">
           <div className="lp-miolo lp-duas">
             <div className="lp-texto">
-              <h2>Quem ganha mais, paga mais</h2>
-              <p>O Grifo divide as despesas da família na proporção da renda de cada um. No fim do mês, mostra quem transfere quanto para quem.</p>
-              <CalculadoraDivisao />
+              <h2>Mexa e veja quem paga quanto</h2>
+              <p>Arraste a renda de cada um. As moedas mudam de pilha na mesma conta que o app faz.</p>
             </div>
-            <Celular src={telaFamilia} className="lp-gira-d" alt="Divisão da família: Marina com 60%, Caio com 40%, e Caio transfere R$ 228 para Marina" />
+            <CalculadoraDivisao />
           </div>
         </section>
 
-        <section className="lp-secao lp-coral lp-rasgo" id="planejar">
-          <div className="lp-miolo lp-duas lp-inverte">
-            <div className="lp-texto">
-              <h2>O IPVA não chega mais de surpresa</h2>
-              <p>Cadastre o que volta de tempos em tempos: imposto, revisão, dentista. O Grifo calcula quanto reservar por mês e avisa quando a data está perto.</p>
-            </div>
-            <Celular src={telaPrevistos} className="lp-gira-e" alt="Gastos previstos: IPVA, troca de óleo e dentista, com o valor já reservado" />
-          </div>
-        </section>
-
-        <section className="lp-secao lp-creme lp-rasgo">
+        <section className="lp-secao lp-uva lp-rasgo" id="privacidade">
           <div className="lp-miolo lp-duas">
             <div className="lp-texto">
-              <h2>Cada plano na sua caixinha</h2>
-              <p>Viagem, reserva de emergência, notebook novo. Defina a meta, registre o que guardou e veja quanto falta.</p>
+              <h2>Dividir a casa não é dividir tudo</h2>
+              <p>Gasto familiar aparece para todos e entra na divisão. Gasto pessoal, conta e cartão ficam só com você.</p>
+              <p>Convide a família por um link, que vale por 48 horas.</p>
             </div>
-            <Celular src={telaCaixinhas} className="lp-gira-d" alt="Caixinhas de viagem, reserva de emergência e notebook com barras de progresso" />
-          </div>
-        </section>
-
-        <section className="lp-secao lp-uva lp-rasgo">
-          <div className="lp-miolo lp-duas lp-inverte">
-            <div className="lp-texto">
-              <h2>Os próximos seis meses, hoje</h2>
-              <p>Parcelas, contas fixas e previstos entram na projeção. No cartão, você vê o limite já comprometido e o melhor dia de compra.</p>
-            </div>
-            <div className="lp-par">
-              <Celular src={telaProjecao} alt="Gráfico de projeção com gastos, receitas e valor guardado" />
-              <Celular src={telaCartoes} alt="Cartão com limite de R$ 5.000 e R$ 1.500 disponíveis" />
-            </div>
-          </div>
-        </section>
-
-        <section className="lp-secao lp-ouro lp-rasgo" id="privacidade">
-          <div className="lp-miolo">
-            <h2>Dividir a casa não é dividir tudo</h2>
-            <p className="lp-sub">Convide a família por um link, que vale por 48 horas. Em cada gasto, você escolhe quem vê.</p>
-            <ul className="lp-tiras">
-              <li className="lp-uva"><Users size={30} /><h3>Familiar</h3><p>Aluguel, mercado, luz. Todos da família veem, e entra na divisão junto com a renda de cada um.</p></li>
-              <li className="lp-coral"><Lock size={30} /><h3>Pessoal</h3><p>Seus gastos e caixinhas pessoais. Só você vê, nem quem criou a família tem acesso.</p></li>
-              <li className="lp-creme"><CreditCard size={30} /><h3>Contas e cartões</h3><p>Sempre privados. Limite, banco e vencimento aparecem só para você.</p></li>
-            </ul>
+            <QuemVe />
           </div>
         </section>
 
@@ -135,7 +184,7 @@ export default function LandingPage() {
 
         <section className="lp-fim lp-uva lp-rasgo">
           <div className="lp-miolo">
-            <div className="lp-ninho"><div className="lp-disco" /><GrifoMascote className="lp-mascote" /></div>
+            <div className="lp-ninho"><div className="lp-disco" /><GrifoMascote /></div>
             <h2>Comece pela conta de luz</h2>
             <p>Lance um gasto hoje. O resto entra aos poucos.</p>
             <a className="lp-btn" href="#criar-conta">Criar conta grátis <ArrowRight size={18} /></a>

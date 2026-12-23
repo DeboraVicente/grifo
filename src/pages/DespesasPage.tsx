@@ -11,6 +11,7 @@ import { filtrarPorVisao, type VisaoEscopo } from '../lib/escopo'
 import TabelaDespesas, { type TabTipo } from '../components/despesas/TabelaDespesas'
 import PagamentoForm from '../components/despesas/PagamentoForm'
 import Modal from '../components/ui/Modal'
+import { soltarMoedas } from '../lib/movimento'
 import type { Despesa, DespesaForm as DespesaFormType, InfoFamilia } from '../types'
 
 type ModalTipo = 'criar' | 'editar' | 'pagar' | 'adiantar' | null
@@ -110,6 +111,7 @@ export default function DespesasPage({ pedidoNovaDespesa = 0, familiaId, meuUid,
     if (!selecionada) return
     const { ajustarValor, atualizarProximas, ...pagamento } = dados
     await pagarParcela(selecionada.id, parcelaSelecionada, pagamento, { ajustarValor, atualizarProximas })
+    soltarMoedas()
     fecharModal()
   }
   const handleAdiantar = async (dados: { valor: number; data: string; observacao: string; parcelasQuitadas?: number }) => {
@@ -372,38 +374,38 @@ export default function DespesasPage({ pedidoNovaDespesa = 0, familiaId, meuUid,
         .filtros-cards-wrap { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
         .filtros {
           display: flex; gap: 0;
-          background: #F1F2F6; padding: 0.3rem; border-radius: 12px;
+          background: #F6EBDD; padding: 0.3rem; border-radius: 12px;
           overflow-x: auto; scrollbar-width: none;
         }
         .filtros::-webkit-scrollbar { display: none; }
         .filtro-btn {
-          background: transparent; border: none; color: #7f8c8d;
+          background: transparent; border: none; color: #75596D;
           border-radius: 8px; padding: 0.45rem 0.9rem; font-size: 0.75rem; font-weight: 600;
           cursor: pointer; transition: all 0.2s; white-space: nowrap; font-family: inherit;
         }
-        .filtro-btn.active { background: #FFFFFF; color: #C8A45A; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .filtro-btn.active { background: #FFFFFF; color: #8A5A00; box-shadow: 0 2px 8px rgba(53,17,46,0.05); }
 
         .filtros-extra { display: flex; gap: 0.4rem; flex-wrap: wrap; }
         .filtro-select {
-          background: #F8F9FA; border: 1px solid #E8EAED; border-radius: 8px;
-          padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 600; color: #7F8C8D;
+          background: #FFF9EE; border: 1px solid #F1E4D3; border-radius: 8px;
+          padding: 0.35rem 0.6rem; font-size: 0.75rem; font-weight: 600; color: #75596D;
           cursor: pointer; font-family: inherit; outline: none;
           transition: all 0.2s; appearance: none;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2395A5A6' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
           background-repeat: no-repeat; background-position: right 0.5rem center;
           padding-right: 1.5rem;
         }
-        .filtro-select:hover { border-color: #C8A45A; }
-        .filtro-select.ativo { border-color: #C8A45A; color: #C8A45A; background-color: #FFF8EC; }
+        .filtro-select:hover { border-color: #F0B93A; }
+        .filtro-select.ativo { border-color: #F0B93A; color: #8A5A00; background-color: #FFF8EC; }
 
         .despesas-list { display: flex; flex-direction: column; gap: 0.75rem; }
 
         .paginacao { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 0.5rem 0; }
-        .pag-btn { background: #F8F9FA; border: 1px solid #E0E0E0; border-radius: 8px; width: 36px; height: 36px; font-size: 1.2rem; cursor: pointer; color: #636e72; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-        .pag-btn:hover:not(:disabled) { background: #C8A45A; color: white; border-color: #C8A45A; }
+        .pag-btn { background: #FFF9EE; border: 1px solid #E8D9C6; border-radius: 8px; width: 36px; height: 36px; font-size: 1.2rem; cursor: pointer; color: #6B4F63; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .pag-btn:hover:not(:disabled) { background: #F0B93A; color: #35112E; border-color: #F0B93A; }
         .pag-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-        .pag-info { font-size: 0.82rem; font-weight: 700; color: #2D3436; }
-        .pag-total { font-weight: 400; color: #95A5A6; }
+        .pag-info { font-size: 0.82rem; font-weight: 700; color: #35112E; }
+        .pag-total { font-weight: 400; color: #806878; }
 
         @media (max-width: 600px) {
           .filtros-extra { gap: 0.3rem; }

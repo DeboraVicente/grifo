@@ -95,20 +95,20 @@ export default function AlterarSenhaSection({ user }: { user: User }) {
       {feedback && <p className={`feedback ${feedback.tipo}`}>{feedback.msg}</p>}
 
       <style>{`
-        .senha-head { display: flex; align-items: center; gap: 0.5rem; color: #C8A45A; }
+        .senha-head { display: flex; align-items: center; gap: 0.5rem; color: #8A5A00; }
         .btn-alterar-senha {
-          align-self: flex-start; border: 1.5px solid #C8A45A; color: #C8A45A; background: none;
+          align-self: flex-start; border: 1.5px solid #F0B93A; color: #8A5A00; background: none;
           border-radius: 10px; padding: 0.65rem 1rem; font-size: 0.85rem; font-weight: 700;
           cursor: pointer; font-family: inherit;
         }
-        .btn-alterar-senha:hover { background: rgba(200,164,90,0.08); }
+        .btn-alterar-senha:hover { background: rgba(240,185,58,0.08); }
         .senha-form { display: flex; flex-direction: column; gap: 0.4rem; }
-        .senha-label { font-size: 0.75rem; font-weight: 700; color: #636E72; margin-top: 0.35rem; }
+        .senha-label { font-size: 0.75rem; font-weight: 700; color: #6B4F63; margin-top: 0.35rem; }
         .senha-campo { position: relative; display: flex; }
         .senha-campo .field-input { flex: 1; min-width: 0; padding-right: 2.75rem; }
         .senha-ver {
           position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%);
-          width: 36px; height: 36px; border: none; background: none; color: #95A5A6;
+          width: 36px; height: 36px; border: none; background: none; color: #806878;
           display: flex; align-items: center; justify-content: center; cursor: pointer;
         }
         .senha-acoes { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
@@ -116,8 +116,8 @@ export default function AlterarSenhaSection({ user }: { user: User }) {
           flex: 1; border-radius: 10px; padding: 0.75rem; font-size: 0.85rem; font-weight: 700;
           cursor: pointer; font-family: inherit; border: none;
         }
-        .btn-senha-cancelar { background: #F1F2F6; color: #636E72; }
-        .btn-senha-salvar { background: #C8A45A; color: #fff; }
+        .btn-senha-cancelar { background: #F6EBDD; color: #6B4F63; }
+        .btn-senha-salvar { background: #F0B93A; color: #35112E; }
         .btn-senha-salvar:disabled, .btn-senha-cancelar:disabled { opacity: 0.5; cursor: default; }
       `}</style>
     </div>

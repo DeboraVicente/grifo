@@ -72,19 +72,19 @@ export default function InstalarApp() {
       <style>{`
         .instalar-faixa {
           display: flex; align-items: center; gap: 0.75rem;
-          background: #FFFDF7; border: 1px solid #F3E7C9; border-radius: 16px;
+          background: #FFF5DC; border: 1px solid #F3E7C9; border-radius: 16px;
           padding: 0.75rem 0.85rem; margin-bottom: 1rem;
         }
         .instalar-faixa img { border-radius: 9px; flex-shrink: 0; }
         .instalar-texto { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-        .instalar-texto strong { font-size: 0.9rem; color: #2D3436; }
-        .instalar-texto span { font-size: 0.78rem; color: #636E72; line-height: 1.35; }
+        .instalar-texto strong { font-size: 0.9rem; color: #35112E; }
+        .instalar-texto span { font-size: 0.78rem; color: #6B4F63; line-height: 1.35; }
         .instalar-btn {
           display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0;
-          background: #C8A45A; color: #FFF; border: none; border-radius: 10px;
+          background: #F0B93A; color: #35112E; border: none; border-radius: 10px;
           padding: 0.5rem 0.8rem; font-weight: 700; font-size: 0.82rem; cursor: pointer;
         }
-        .instalar-fechar { background: none; border: none; color: #A4B0BE; cursor: pointer; padding: 4px; flex-shrink: 0; }
+        .instalar-fechar { background: none; border: none; color: #9A8292; cursor: pointer; padding: 4px; flex-shrink: 0; }
       `}</style>
     </div>
   )

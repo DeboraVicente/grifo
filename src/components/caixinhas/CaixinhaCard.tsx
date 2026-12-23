@@ -39,7 +39,7 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
   return (
     <div className="caixinha-card">
       <div className="card-main" onClick={() => setExpandido((v) => !v)}>
-        <div className="card-icon"><CategoryIcon categoria={caixinha.categoria} size={22} color="#636e72" /></div>
+        <div className="card-icon"><CategoryIcon categoria={caixinha.categoria} size={22} color="#6B4F63" /></div>
         <div className="card-info">
           <div className="card-nome">{caixinha.nome}</div>
           {caixinha.valorMeta && (
@@ -119,17 +119,17 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
     <style>{`
       .caixinha-card { 
         background: #FFFFFF; 
-        border: 1px solid #F1F2F6; 
+        border: 1px solid #F6EBDD; 
         border-radius: 16px; 
         overflow: hidden; 
         transition: all 0.2s ease;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        box-shadow: 0 2px 8px rgba(53,17,46,0.02);
       }
       
       .caixinha-card:hover { 
         transform: translateY(-2px);
-        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-        border-color: #E8E8E8;
+        box-shadow: 0 4px 16px rgba(53,17,46,0.06);
+        border-color: #EFE2D0;
       }
 
       .card-main { 
@@ -143,7 +143,7 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
       .card-icon {
         width: 44px;
         height: 44px;
-        background: #F8F9FA;
+        background: #FFF9EE;
         border-radius: 12px;
         display: flex;
         align-items: center;
@@ -156,15 +156,15 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
       .card-nome { 
         font-size: 1rem; 
         font-weight: 600; 
-        color: #2D3436; 
+        color: #35112E; 
         margin-bottom: 2px;
       }
 
-      .card-meta { color: #95A5A6; font-size: 0.75rem; font-weight: 500; }
-      .pct { color: #C8A45A; font-weight: 700; }
-      .data-objetivo { color: #3498DB; font-weight: 600; }
+      .card-meta { color: #806878; font-size: 0.75rem; font-weight: 500; }
+      .pct { color: #8A5A00; font-weight: 700; }
+      .data-objetivo { color: #2F7DB8; font-weight: 600; }
       .card-sugestao {
-        font-size: 0.72rem; color: #C8A45A; font-weight: 600; margin-top: 2px;
+        font-size: 0.72rem; color: #8A5A00; font-weight: 600; margin-top: 2px;
       }
 
       .card-saldo { 
@@ -175,7 +175,7 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
       }
 
       .card-saldo span { 
-        color: #2D3436; 
+        color: #35112E; 
         font-size: 1.1rem; 
         font-weight: 700; 
         font-variant-numeric: tabular-nums; 
@@ -184,7 +184,7 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
       .badge-meta {
         font-size: 0.65rem !important;
         font-weight: 700;
-        color: #2ECC71 !important;
+        color: #1B7F4B !important;
         background: #E8F5E9;
         border-radius: 6px;
         padding: 2px 6px;
@@ -195,18 +195,18 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
       }
 
       /* Barra de progresso integrada */
-      .progresso-bar { height: 4px; background: #F1F2F6; }
+      .progresso-bar { height: 4px; background: #F6EBDD; }
       .progresso-fill { 
         height: 100%; 
-        background: linear-gradient(90deg, #C8A45A, #D4AF37); 
+        background: linear-gradient(90deg, #F0B93A, #FFD06A); 
         border-radius: 0 2px 2px 0;
         transition: width 0.6s cubic-bezier(0.1, 0.5, 0.5, 1); 
       }
 
       .card-detalhes { 
         padding: 1.25rem; 
-        background: #FCFCFD; 
-        border-top: 1px solid #F1F2F6; 
+        background: #FFFBF3; 
+        border-top: 1px solid #F6EBDD; 
         display: flex; 
         flex-direction: column; 
         gap: 1.25rem; 
@@ -229,28 +229,28 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
 
       .btn-depositar {
         background: #E8F5E9;
-        color: #2ECC71;
+        color: #1B7F4B;
       }
-      .btn-depositar:hover { background: #2ECC71; color: white; }
+      .btn-depositar:hover { background: #1B7F4B; color: white; }
 
       .btn-retirar {
         background: #FFF5F5;
-        color: #E74C3C;
+        color: #C93B2B;
       }
-      .btn-retirar:hover:not(:disabled) { background: #E74C3C; color: white; }
+      .btn-retirar:hover:not(:disabled) { background: #C93B2B; color: white; }
       .btn-retirar:disabled { opacity: 0.4; cursor: not-allowed; }
 
       .btn-rendimento {
-        background: #FFFDF7;
-        color: #C8A45A;
-        border: 1px solid rgba(200,164,90,0.25);
+        background: #FFF5DC;
+        color: #8A5A00;
+        border: 1px solid rgba(240,185,58,0.25);
       }
-      .btn-rendimento:hover { background: #C8A45A; color: white; }
+      .btn-rendimento:hover { background: #F0B93A; color: #35112E; }
 
       .historico { display: flex; flex-direction: column; gap: 0.5rem; }
       
       .historico-titulo { 
-        color: #95A5A6; 
+        color: #806878; 
         font-size: 0.65rem; 
         font-weight: 700;
         letter-spacing: 0.05em; 
@@ -265,24 +265,24 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
         padding: 0.6rem 0.75rem; 
         background: white;
         border-radius: 10px;
-        border: 1px solid #F1F2F6;
+        border: 1px solid #F6EBDD;
       }
 
-      .mov-data { color: #95A5A6; font-size: 0.75rem; }
+      .mov-data { color: #806878; font-size: 0.75rem; }
       .mov-obs { 
-        color: #636E72; 
+        color: #6B4F63; 
         flex: 1; 
         font-size: 0.8rem;
         font-style: italic; 
       }
 
-      .mov-tipo.rendimento { color: #C8A45A; }
+      .mov-tipo.rendimento { color: #8A5A00; }
       .mov-valor { font-weight: 600; font-variant-numeric: tabular-nums; }
-      .mov-valor.entrada { color: #2ECC71; }
-      .mov-valor.saida { color: #E74C3C; }
-      .mov-valor.rendimento { color: #C8A45A; }
-      .mov-remover { background: none; border: none; color: #BDC3C7; cursor: pointer; padding: 6px; margin: -6px -4px -6px 0; border-radius: 6px; display: flex; }
-      .mov-remover:hover { color: #E74C3C; background: #FFF5F5; }
+      .mov-valor.entrada { color: #1B7F4B; }
+      .mov-valor.saida { color: #C93B2B; }
+      .mov-valor.rendimento { color: #8A5A00; }
+      .mov-remover { background: none; border: none; color: #A08A98; cursor: pointer; padding: 6px; margin: -6px -4px -6px 0; border-radius: 6px; display: flex; }
+      .mov-remover:hover { color: #C93B2B; background: #FFF5F5; }
 
       .card-acoes { display: flex; gap: 0.5rem; }
 
@@ -290,8 +290,8 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
         flex: 1;
         display: flex; align-items: center; justify-content: center; gap: 0.4rem;
         background: white;
-        border: 1px solid #E0E0E0;
-        color: #636E72;
+        border: 1px solid #E8D9C6;
+        color: #6B4F63;
         border-radius: 10px;
         padding: 0.6rem;
         font-size: 0.75rem;
@@ -300,8 +300,8 @@ export default function CaixinhaCard({ caixinha, onEditar, onRemover, onDeposita
         transition: all 0.2s;
       }
       
-      .acao-btn:hover { background: #F8F9FA; border-color: #B2BEC3; }
-      .acao-remover { flex: 0; padding: 0.6rem 0.8rem; color: #E74C3C; }
+      .acao-btn:hover { background: #FFF9EE; border-color: #B09CAA; }
+      .acao-remover { flex: 0; padding: 0.6rem 0.8rem; color: #C93B2B; }
       .acao-remover:hover { background: #FFF5F5; border-color: #FAB1A0; }
     `}</style>
     </div>

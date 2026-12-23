@@ -20,7 +20,7 @@ export default function GastoPrevistoCard({ gasto, onReservar, onConcluir, onEdi
   return (
     <div className={`gp-card gp-${r.status}`}>
       <div className="gp-card-topo">
-        <div className="gp-card-icone"><CategoryIcon categoria={gasto.categoria} size={20} color="#636E72" /></div>
+        <div className="gp-card-icone"><CategoryIcon categoria={gasto.categoria} size={20} color="#6B4F63" /></div>
         <div className="gp-card-info">
           <strong>{gasto.nome}</strong>
           <span>{fmtBRL(gasto.valorEstimado)} · {descreverIntervalo(gasto.intervaloMeses)}</span>

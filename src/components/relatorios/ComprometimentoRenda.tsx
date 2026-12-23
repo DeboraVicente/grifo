@@ -49,19 +49,19 @@ export default function ComprometimentoRenda({ detalhe, receitas }: { detalhe: D
       </div>
 
       <style>{`
-        .cr-card { background: #F8F9FA; border: 1px solid #F1F2F6; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
+        .cr-card { background: #FFF9EE; border: 1px solid #F6EBDD; border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
         .cr-topo { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-        .cr-titulo { font-size: 0.65rem; font-weight: 700; color: #95A5A6; text-transform: uppercase; letter-spacing: 0.05em; }
-        .cr-pct { font-size: 0.72rem; font-weight: 700; color: #A8853F; background: rgba(200,164,90,0.12); border-radius: 6px; padding: 0.15rem 0.5rem; }
+        .cr-titulo { font-size: 0.65rem; font-weight: 700; color: #806878; text-transform: uppercase; letter-spacing: 0.05em; }
+        .cr-pct { font-size: 0.72rem; font-weight: 700; color: #8A5A00; background: rgba(240,185,58,0.12); border-radius: 6px; padding: 0.15rem 0.5rem; }
         .cr-pct.alerta { color: #C0392B; background: rgba(231,76,60,0.1); }
         .cr-linhas { display: flex; flex-direction: column; }
-        .cr-linha { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #ECEFF1; }
+        .cr-linha { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid #F1E4D3; }
         .cr-linha:last-child { border-bottom: none; }
         .cr-linha-info { display: flex; flex-direction: column; min-width: 0; }
-        .cr-label { font-size: 0.85rem; color: #2D3436; font-weight: 600; }
-        .cr-sub { font-size: 0.72rem; color: #95A5A6; }
-        .cr-valor { font-size: 0.9rem; font-weight: 700; color: #2D3436; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .cr-linha.total .cr-label, .cr-linha.total .cr-valor { color: #E74C3C; font-weight: 800; }
+        .cr-label { font-size: 0.85rem; color: #35112E; font-weight: 600; }
+        .cr-sub { font-size: 0.72rem; color: #806878; }
+        .cr-valor { font-size: 0.9rem; font-weight: 700; color: #35112E; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .cr-linha.total .cr-label, .cr-linha.total .cr-valor { color: #C93B2B; font-weight: 800; }
       `}</style>
     </div>
   )

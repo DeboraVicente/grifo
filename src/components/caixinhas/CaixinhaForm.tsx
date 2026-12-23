@@ -121,7 +121,7 @@ export default function CaixinhaForm({ inicial, onSalvar, onCancelar, emFamilia 
             <input type="number" min="0" step="0.01" placeholder="R$ 0,00"
               value={form.valorMeta || ''} style={{ marginTop: '0.5rem' }}
               onChange={(e) => set('valorMeta', parseFloat(e.target.value) || undefined)} />
-            <label style={{ marginTop: '0.75rem', color: '#95A5A6', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <label style={{ marginTop: '0.75rem', color: '#806878', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               Data objetivo (opcional)
             </label>
             <input type="date" value={form.dataObjetivo ?? ''}
@@ -166,26 +166,26 @@ export default function CaixinhaForm({ inicial, onSalvar, onCancelar, emFamilia 
           .field label { color: #888; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; }
           .field input {
             background: #111; border: 1px solid #2a2a2a; border-radius: 8px;
-            color: #e8e8e8; padding: 0.7rem 0.9rem; font-size: 0.9rem;
+            color: #EFE2D0; padding: 0.7rem 0.9rem; font-size: 0.9rem;
             outline: none; transition: border-color 0.2s; font-family: inherit;
           }
-          .field input:focus { border-color: #C8A45A; }
+          .field input:focus { border-color: #F0B93A; }
           .checkbox-label {
             display: flex; align-items: center; gap: 0.5rem; cursor: pointer;
             color: #aaa !important; font-size: 0.88rem !important;
             text-transform: none !important; letter-spacing: 0 !important;
           }
-          .checkbox-label input { width: 16px; height: 16px; accent-color: #C8A45A; }
+          .checkbox-label input { width: 16px; height: 16px; accent-color: #F0B93A; }
           .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; padding-top: 0.5rem; border-top: 1px solid #1e1e1e; }
-          .btn-primary { background: #C8A45A; color: #0f0f0f; border: none; border-radius: 8px; padding: 0.75rem 1.5rem; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; font-family: inherit; }
+          .btn-primary { background: #F0B93A; color: #35112E; border: none; border-radius: 8px; padding: 0.75rem 1.5rem; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; font-family: inherit; }
           .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
           .btn-ghost { background: transparent; color: #666; border: 1px solid #2a2a2a; border-radius: 8px; padding: 0.75rem 1.25rem; font-size: 0.9rem; cursor: pointer; transition: border-color 0.2s, color 0.2s; font-family: inherit; }
           .btn-ghost:hover { border-color: #444; color: #aaa; }
           .field input, .field select, .field textarea {
-          background: #F8F9FA; 
-          border: 1px solid #F1F2F6; 
+          background: #FFF9EE; 
+          border: 1px solid #F6EBDD; 
           border-radius: 12px;
-          color: #2D3436; 
+          color: #35112E; 
           padding: 0.8rem 1rem; 
           font-size: 0.95rem;
           outline: none; 
@@ -194,18 +194,18 @@ export default function CaixinhaForm({ inicial, onSalvar, onCancelar, emFamilia 
         }
 
         .field input:focus, .field select:focus, .field textarea:focus {
-          border-color: #C8A45A;
+          border-color: #F0B93A;
           background: #FFFFFF;
-          box-shadow: 0 0 0 4px rgba(200,164,90,0.05);
+          box-shadow: 0 0 0 4px rgba(240,185,58,0.05);
         }
         .sugestao-mensal {
           display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.5rem;
-          background: #FFFDF7; border: 1px solid rgba(200,164,90,0.25);
+          background: #FFF5DC; border: 1px solid rgba(240,185,58,0.25);
           border-radius: 10px; padding: 0.65rem 0.9rem;
-          font-size: 0.82rem; color: #636E72; line-height: 1.5;
+          font-size: 0.82rem; color: #6B4F63; line-height: 1.5;
         }
         .sugestao-ico { font-size: 0.95rem; flex-shrink: 0; margin-top: 1px; }
-        .sugestao-mensal strong { color: #C8A45A; font-weight: 700; }
+        .sugestao-mensal strong { color: #8A5A00; font-weight: 700; }
         `}</style>
       </form>
     )

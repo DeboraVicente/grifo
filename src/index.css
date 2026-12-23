@@ -8,10 +8,13 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --tabbar-h: 64px;
-  --ouro: #C8A45A;
-  --fundo: #F8F9FA;
-  --texto: #2D3436;
-  --texto-suave: #95A5A6;
+  --ouro: #F0B93A;
+  --uva: #35112E;
+  --coral: #FF9A82;
+  --creme: #FFF3DA;
+  --fundo: #FFF3DA;
+  --texto: #35112E;
+  --texto-suave: #806878;
 }
 
 html {
@@ -24,7 +27,7 @@ body {
   min-height: 100%;
   background: var(--fundo);
   color: var(--texto);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  font-family: 'Rethink Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   /* Sensação de app: sem "elástico" puxando a página inteira e sem flash azul ao tocar */
   overscroll-behavior-y: none;
@@ -38,7 +41,7 @@ button, nav, .no-select {
   -webkit-touch-callout: none;
 }
 
-button { touch-action: manipulation; }
+button { touch-action: manipulation; font-family: inherit; }
 button:active { transform: scale(0.97); }
 
 /* iOS dá zoom em inputs com fonte < 16px */
@@ -51,7 +54,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #DFE4EA; border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: #E3D3C4; border-radius: 2px; }
 
 /* ── Padrão de cabeçalho de página (compartilhado) ── */
 .ph-row1 { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
@@ -60,62 +63,62 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .mes-nav {
   display: flex; align-items: center; gap: 0.5rem;
-  background: #fff; border: 1px solid #F1F2F6;
+  background: #fff; border: 1px solid #F6EBDD;
   border-radius: 12px; padding: 0.35rem 0.75rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  box-shadow: 0 2px 8px rgba(53,17,46,0.04);
 }
 .nav-btn {
   display: flex; align-items: center; justify-content: center;
   width: 28px; height: 28px; border-radius: 8px; border: none;
-  background: #F8F9FA; color: var(--ouro); cursor: pointer; transition: background 0.15s;
+  background: #FFF9EE; color: #8A5A00; cursor: pointer; transition: background 0.15s;
 }
-.nav-btn:hover:not(:disabled) { background: #F1F2F6; }
+.nav-btn:hover:not(:disabled) { background: #F6EBDD; }
 .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .nav-label { font-size: 0.85rem; font-weight: 600; color: var(--texto); min-width: 110px; text-align: center; }
 
 .toggle-view {
   display: flex; align-items: center;
-  background: #F8F9FA; border: 1px solid #F1F2F6;
+  background: #FFF9EE; border: 1px solid #F6EBDD;
   border-radius: 10px; padding: 3px; gap: 2px;
 }
 .toggle-btn {
   display: flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 7px; border: none;
-  background: transparent; color: #95A5A6; cursor: pointer; transition: all 0.15s;
+  background: transparent; color: #806878; cursor: pointer; transition: all 0.15s;
 }
-.toggle-btn:hover { color: #636E72; }
-.toggle-btn.ativo { background: #fff; color: var(--texto); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.toggle-btn:hover { color: #6B4F63; }
+.toggle-btn.ativo { background: #fff; color: var(--texto); box-shadow: 0 1px 4px rgba(53,17,46,0.08); }
 
 .btn-criar {
-  background: var(--ouro); color: #fff; border: none; border-radius: 12px;
+  background: var(--ouro); color: #35112E; border: none; border-radius: 12px;
   padding: 0.6rem 1.1rem; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-  box-shadow: 0 4px 12px rgba(200,164,90,0.25);
+  box-shadow: 0 4px 12px rgba(240,185,58,0.25);
   white-space: nowrap; font-family: inherit; flex-shrink: 0; transition: all 0.2s;
 }
-.btn-criar:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(200,164,90,0.35); }
+.btn-criar:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(240,185,58,0.35); }
 
 .estado-vazio {
   display: flex; flex-direction: column; align-items: center;
-  gap: 1rem; padding: 4rem 1rem; color: #BDC3C7; text-align: center;
+  gap: 1rem; padding: 4rem 1rem; color: #A08A98; text-align: center;
 }
 .btn-criar-vazio {
-  background: #fff; border: 1px dashed #D1D8E0; color: #95A5A6;
+  background: var(--ouro); border: none; color: #35112E;
   border-radius: 12px; padding: 0.8rem 1.5rem; font-size: 0.85rem; font-weight: 600;
   cursor: pointer; margin-top: 0.5rem; font-family: inherit;
 }
-.btn-criar-vazio:hover { border-color: var(--ouro); color: var(--ouro); background: #FFFDF7; }
+.btn-criar-vazio:hover { background: #FFD06A; }
 
 /* Tabs de tipo no form (Despesa/Financiamento, Familiar/Pessoal…) */
 .tipo-tabs {
-  display: flex; background: #F1F2F6; border-radius: 10px; padding: 3px; gap: 2px;
+  display: flex; background: #F6EBDD; border-radius: 10px; padding: 3px; gap: 2px;
 }
 .tipo-tab-btn {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px;
   border: none; background: none; border-radius: 8px; padding: 0.42rem 0.65rem;
-  font-weight: 700; color: #95A5A6; cursor: pointer; font-family: inherit; font-size: 0.8rem;
+  font-weight: 700; color: #806878; cursor: pointer; font-family: inherit; font-size: 0.8rem;
   white-space: nowrap; transition: all 0.15s;
 }
-.tipo-tab-btn.active { background: #fff; color: var(--texto); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.tipo-tab-btn.active { background: #fff; color: var(--texto); box-shadow: 0 1px 4px rgba(53,17,46,0.08); }
 
 /* No celular o título já aparece no cabeçalho fixo, então escondemos o h1 repetido das páginas */
 @media (max-width: 767px) {
@@ -127,14 +130,48 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 /* Abas de tela (Despesas, Receitas): Tudo / Recorrentes / ... */
 .tabs-nav {
   flex: 1; display: flex; gap: 0;
-  background: #F1F2F6; padding: 0.3rem; border-radius: 12px;
+  background: #F6EBDD; padding: 0.3rem; border-radius: 12px;
   overflow-x: auto; scrollbar-width: none;
 }
 .tabs-nav::-webkit-scrollbar { display: none; }
 .tab-btn {
   padding: 0.45rem 0.9rem; border: none; border-radius: 9px;
   font-size: 0.78rem; font-weight: 600; cursor: pointer;
-  background: transparent; color: #7F8C8D; transition: all 0.2s;
+  background: transparent; color: #75596D; transition: all 0.2s;
   font-family: inherit; white-space: nowrap;
 }
-.tab-btn.ativo { background: #FFFFFF; color: #C8A45A; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.tab-btn.ativo { background: #FFFFFF; color: #8A5A00; box-shadow: 0 2px 8px rgba(53,17,46,0.05); }
+
+/* ── Movimento e detalhes em comum com a apresentação ── */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #8A5A00; outline-offset: 2px; }
+.app-header :focus-visible, .tabbar :focus-visible, .sidebar-desktop :focus-visible { outline-color: var(--ouro); }
+
+.vazio-grifo { width: 150px; height: auto; }
+.estado-vazio { color: #6B4F63; }
+
+.moedas { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 2000; perspective: 700px; }
+.moedas i {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #FFE9A8, #F0B93A 45%, #B57A12 100%);
+  box-shadow: inset 0 0 0 2px #C98B1B, inset 0 0 0 4px #F7CF6B;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tela { animation: telaEntra .42s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes telaEntra { from { transform: translateX(calc(var(--lado, 1) * 36px)); opacity: 0; } }
+  .regra-barra-fill, .bk-barra, .progresso-fill, .prog-fill, .gp-barra > div, .divisao-barra > div,
+  .rc-barra-fill, .parc-progress-fill, .tp-barra > * {
+    transform-origin: left; animation: barraCresce .9s cubic-bezier(.2, .8, .2, 1);
+  }
+  @keyframes barraCresce { from { transform: scaleX(0); } }
+  .fluxo-card, .caixinhas-list > *, .despesas-list > * { animation: cartaoEntra .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .fluxo-card:nth-child(2), .caixinhas-list > :nth-child(2), .despesas-list > :nth-child(2) { animation-delay: 60ms; }
+  .fluxo-card:nth-child(3), .caixinhas-list > :nth-child(3), .despesas-list > :nth-child(3) { animation-delay: 120ms; }
+  .fluxo-card:nth-child(n+4), .caixinhas-list > :nth-child(n+4), .despesas-list > :nth-child(n+4) { animation-delay: 180ms; }
+  @keyframes cartaoEntra { from { transform: translateY(22px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

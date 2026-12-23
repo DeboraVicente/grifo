@@ -105,20 +105,20 @@ export default function ReceitaForm({ inicial, onSalvar, onCancelar, emFamilia }
       </div>
 
       <style>{`
-        .rf-privado { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 1rem; font-size: 0.78rem; color: #95A5A6; }
+        .rf-privado { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 1rem; font-size: 0.78rem; color: #806878; }
         .rf-field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-        .rf-field label { font-size: 0.75rem; font-weight: 600; color: #636e72; text-transform: uppercase; letter-spacing: 0.05em; }
+        .rf-field label { font-size: 0.75rem; font-weight: 600; color: #6B4F63; text-transform: uppercase; letter-spacing: 0.05em; }
         .rf-field input, .rf-field select {
-          border: 1px solid #E0E0E0; border-radius: 10px; padding: 0.75rem 1rem;
-          font-size: 0.9rem; color: #2D3436; background: #F8F9FA; width: 100%;
+          border: 1px solid #E8D9C6; border-radius: 10px; padding: 0.75rem 1rem;
+          font-size: 0.9rem; color: #35112E; background: #FFF9EE; width: 100%;
         }
-        .rf-field input:focus, .rf-field select:focus { outline: none; border-color: #C8A45A; background: #fff; }
+        .rf-field input:focus, .rf-field select:focus { outline: none; border-color: #F0B93A; background: #fff; }
         .rf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-        .rf-check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: #636e72; cursor: pointer; margin-bottom: 1.5rem; }
-        .rf-check input { width: 16px; height: 16px; accent-color: #C8A45A; }
+        .rf-check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: #6B4F63; cursor: pointer; margin-bottom: 1.5rem; }
+        .rf-check input { width: 16px; height: 16px; accent-color: #F0B93A; }
         .rf-actions { display: flex; gap: 0.75rem; }
-        .rf-btn-cancel { flex: 1; padding: 0.75rem; border: 1px solid #E0E0E0; border-radius: 10px; background: #fff; color: #636e72; font-weight: 600; cursor: pointer; }
-        .rf-btn-save { flex: 2; padding: 0.75rem; border: none; border-radius: 10px; background: #C8A45A; color: #fff; font-weight: 700; cursor: pointer; }
+        .rf-btn-cancel { flex: 1; padding: 0.75rem; border: 1px solid #E8D9C6; border-radius: 10px; background: #fff; color: #6B4F63; font-weight: 600; cursor: pointer; }
+        .rf-btn-save { flex: 2; padding: 0.75rem; border: none; border-radius: 10px; background: #F0B93A; color: #35112E; font-weight: 700; cursor: pointer; }
         .rf-btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
       `}</style>
     </form>

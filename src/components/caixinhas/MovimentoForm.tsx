@@ -102,30 +102,30 @@ export default function MovimentoForm({ tipo, caixinha, onSalvar, onCancelar }: 
       <style>{`
         .mov-form { display: flex; flex-direction: column; gap: 1.25rem; }
         .mov-field { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
-        .mov-field label { color: #95A5A6; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+        .mov-field label { color: #806878; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
         .mov-field input {
-          background: #F8F9FA; border: 1px solid #F1F2F6; border-radius: 12px; color: #2D3436;
+          background: #FFF9EE; border: 1px solid #F6EBDD; border-radius: 12px; color: #35112E;
           padding: 0.8rem 1rem; font-size: 1rem; outline: none; font-family: inherit; min-width: 0;
         }
-        .mov-field input:focus { border-color: #C8A45A; background: #fff; box-shadow: 0 0 0 4px rgba(200,164,90,0.05); }
+        .mov-field input:focus { border-color: #F0B93A; background: #fff; box-shadow: 0 0 0 4px rgba(240,185,58,0.05); }
         .mov-sugestoes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
         .mov-chip {
-          background: rgba(200,164,90,0.08); border: 1px solid rgba(200,164,90,0.25); color: #8A6A2B;
+          background: rgba(240,185,58,0.08); border: 1px solid rgba(240,185,58,0.25); color: #8A5A00;
           border-radius: 999px; padding: 0.4rem 0.75rem; font-size: 0.78rem; font-family: inherit; cursor: pointer;
         }
         .mov-chip strong { font-variant-numeric: tabular-nums; }
-        .mov-chip.on { background: #C8A45A; border-color: #C8A45A; color: #fff; }
-        .mov-hint { color: #95A5A6; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+        .mov-chip.on { background: #F0B93A; border-color: #F0B93A; color: #35112E; }
+        .mov-hint { color: #806878; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
         .mov-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
         @media (max-width: 420px) { .mov-linha { grid-template-columns: 1fr; } }
-        .mov-acoes { display: flex; justify-content: flex-end; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid #F1F2F6; }
+        .mov-acoes { display: flex; justify-content: flex-end; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid #F6EBDD; }
         .mov-btn {
-          background: #C8A45A; color: #fff; border: none; border-radius: 12px; padding: 0.85rem 1.5rem;
+          background: #F0B93A; color: #35112E; border: none; border-radius: 12px; padding: 0.85rem 1.5rem;
           font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit;
         }
         .mov-btn:disabled { opacity: 0.5; cursor: not-allowed; }
         .mov-btn-ghost {
-          background: transparent; color: #95A5A6; border: 1px solid #F1F2F6; border-radius: 12px;
+          background: transparent; color: #806878; border: 1px solid #F6EBDD; border-radius: 12px;
           padding: 0.85rem 1.25rem; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit;
         }
       `}</style>

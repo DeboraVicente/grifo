@@ -178,57 +178,57 @@ export default function PagamentoForm({ tipo, valorRestante, max, isAmortizacao,
         .field { display: flex; flex-direction: column; gap: 0.5rem; }
 
         .field label {
-          color: #95A5A6; font-size: 0.7rem; font-weight: 700;
+          color: #806878; font-size: 0.7rem; font-weight: 700;
           letter-spacing: 0.05em; text-transform: uppercase;
         }
 
-        .field-hint { color: #C8A45A; font-size: 0.72rem; font-weight: 500; margin-top: 2px; line-height: 1.4; }
+        .field-hint { color: #8A5A00; font-size: 0.72rem; font-weight: 500; margin-top: 2px; line-height: 1.4; }
 
         .field input {
-          background: #F8F9FA; border: 1px solid #F1F2F6; border-radius: 12px;
-          color: #2D3436; padding: 0.8rem 1rem; font-size: 1rem; outline: none;
+          background: #FFF9EE; border: 1px solid #F6EBDD; border-radius: 12px;
+          color: #35112E; padding: 0.8rem 1rem; font-size: 1rem; outline: none;
           transition: all 0.2s ease; font-family: inherit;
         }
         .field input:focus {
-          border-color: #C8A45A; background: #FFFFFF;
-          box-shadow: 0 0 0 4px rgba(200,164,90,0.05);
+          border-color: #F0B93A; background: #FFFFFF;
+          box-shadow: 0 0 0 4px rgba(240,185,58,0.05);
         }
 
-        .pag-escolha { display: flex; flex-direction: column; gap: 0.5rem; background: #FFFDF7; border: 1px solid rgba(200,164,90,0.25); border-radius: 12px; padding: 0.85rem; }
-        .pag-escolha-titulo { font-size: 0.8rem; font-weight: 700; color: #8A6A2B; }
+        .pag-escolha { display: flex; flex-direction: column; gap: 0.5rem; background: #FFF5DC; border: 1px solid rgba(240,185,58,0.25); border-radius: 12px; padding: 0.85rem; }
+        .pag-escolha-titulo { font-size: 0.8rem; font-weight: 700; color: #8A5A00; }
         .pag-opcao {
           display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer;
-          background: #fff; border: 1px solid #F1F2F6; border-radius: 10px; padding: 0.65rem 0.75rem;
+          background: #fff; border: 1px solid #F6EBDD; border-radius: 10px; padding: 0.65rem 0.75rem;
         }
-        .pag-opcao.on { border-color: #C8A45A; box-shadow: 0 0 0 3px rgba(200,164,90,0.08); }
-        .pag-opcao input { margin-top: 3px; accent-color: #C8A45A; }
+        .pag-opcao.on { border-color: #F0B93A; box-shadow: 0 0 0 3px rgba(240,185,58,0.08); }
+        .pag-opcao input { margin-top: 3px; accent-color: #F0B93A; }
         .pag-opcao span { display: flex; flex-direction: column; gap: 0.1rem; }
-        .pag-opcao strong { font-size: 0.85rem; color: #2D3436; }
-        .pag-opcao small { font-size: 0.75rem; color: #95A5A6; }
-        .pag-aviso { font-size: 0.78rem; color: #636E72; line-height: 1.45; }
-        .pag-check { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8rem; color: #636E72; cursor: pointer; padding: 0.2rem 0.1rem; }
-        .pag-check input { margin-top: 2px; accent-color: #C8A45A; }
+        .pag-opcao strong { font-size: 0.85rem; color: #35112E; }
+        .pag-opcao small { font-size: 0.75rem; color: #806878; }
+        .pag-aviso { font-size: 0.78rem; color: #6B4F63; line-height: 1.45; }
+        .pag-check { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8rem; color: #6B4F63; cursor: pointer; padding: 0.2rem 0.1rem; }
+        .pag-check input { margin-top: 2px; accent-color: #F0B93A; }
 
         .pag-actions {
           display: flex; justify-content: flex-end; gap: 1rem;
-          padding-top: 1.5rem; border-top: 1px solid #F1F2F6; margin-top: 0.5rem;
+          padding-top: 1.5rem; border-top: 1px solid #F6EBDD; margin-top: 0.5rem;
         }
 
         .btn-primary {
-          background: #C8A45A; color: #FFFFFF; border: none; border-radius: 12px;
+          background: #F0B93A; color: #35112E; border: none; border-radius: 12px;
           padding: 0.85rem 1.5rem; font-size: 0.9rem; font-weight: 700;
-          cursor: pointer; box-shadow: 0 4px 12px rgba(200,164,90,0.2);
+          cursor: pointer; box-shadow: 0 4px 12px rgba(240,185,58,0.2);
           transition: all 0.2s ease; font-family: inherit;
         }
-        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(200,164,90,0.3); }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(240,185,58,0.3); }
         .btn-primary:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
 
         .btn-ghost {
-          background: transparent; color: #95A5A6; border: 1px solid #F1F2F6;
+          background: transparent; color: #806878; border: 1px solid #F6EBDD;
           border-radius: 12px; padding: 0.85rem 1.25rem; font-size: 0.9rem; font-weight: 600;
           cursor: pointer; transition: all 0.2s; font-family: inherit;
         }
-        .btn-ghost:hover { background: #F8F9FA; color: #636E72; border-color: #E0E0E0; }
+        .btn-ghost:hover { background: #FFF9EE; color: #6B4F63; border-color: #E8D9C6; }
       `}</style>
     </form>
   )

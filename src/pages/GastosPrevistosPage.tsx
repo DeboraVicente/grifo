@@ -10,6 +10,7 @@ import ReservarForm from '../components/previstos/ReservarForm'
 import ConcluirForm, { type DadosConclusao } from '../components/previstos/ConcluirForm'
 import EstilosPrevistos from '../components/previstos/estilos'
 import Modal from '../components/ui/Modal'
+import { soltarMoedas } from '../lib/movimento'
 import { useEhMobile } from '../components/ui/ListaMobile'
 import { fmtBRL, precisaAtencao, resumir } from '../lib/previstos'
 import type { GastoPrevisto, GastoPrevistoForm as FormType } from '../types'
@@ -53,7 +54,10 @@ export default function GastosPrevistosPage({ previstosApi, familiaId, meuUid }:
   const salvarEdicao = async (f: FormType) => { if (sel) await editar(sel.id, f); fechar() }
 
   const salvarReserva = async (valor: number, data: string, obs: string) => {
-    if (sel) await reservar(sel.id, valor, data, obs)
+    if (sel) {
+      await reservar(sel.id, valor, data, obs)
+      soltarMoedas()
+    }
     fechar()
   }
 
@@ -74,6 +78,7 @@ export default function GastosPrevistosPage({ previstosApi, familiaId, meuUid }:
       }, { jaPago: true })
     }
     await concluir(sel.id, { valorReal: d.valorReal, data: d.data, atualizarEstimativa: d.atualizarEstimativa })
+    soltarMoedas()
     fechar()
   }
 
@@ -140,7 +145,7 @@ export default function GastosPrevistosPage({ previstosApi, familiaId, meuUid }:
         <div className="gp-vazio">Carregando...</div>
       ) : previstos.length === 0 ? (
         <div className="gp-vazio">
-          <CalendarClock size={46} color="#B2BEC3" />
+          <CalendarClock size={46} color="#B09CAA" />
           <p>Cadastre gastos que sempre voltam, como troca de óleo, revisão, IPVA ou dentista. O Grifo diz quanto guardar por mês e avisa quando estiver chegando a hora.</p>
           <button className="btn-criar-vazio" onClick={() => abrir('criar')}>Cadastrar o primeiro</button>
         </div>
@@ -190,15 +195,15 @@ export default function GastosPrevistosPage({ previstosApi, familiaId, meuUid }:
         .previstos-page { display: flex; flex-direction: column; gap: 1rem; }
         .pp-resumo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
         .pp-metrica {
-          background: #fff; border: 1px solid #F1F2F6; border-radius: 14px;
+          background: #fff; border: 1px solid #F6EBDD; border-radius: 14px;
           padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+          box-shadow: 0 4px 12px rgba(53,17,46,0.03);
         }
-        .pp-metrica > span { font-size: 0.68rem; font-weight: 700; color: #95A5A6; text-transform: uppercase; letter-spacing: 0.05em; }
-        .pp-metrica strong { font-size: 1.15rem; font-weight: 800; color: #2D3436; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-        .pp-metrica strong small { font-size: 0.75rem; font-weight: 600; color: #95A5A6; margin-left: 2px; }
-        .pp-metrica > small { font-size: 0.75rem; color: #95A5A6; }
-        .pp-metrica.destaque strong { color: #C8A45A; }
+        .pp-metrica > span { font-size: 0.68rem; font-weight: 700; color: #806878; text-transform: uppercase; letter-spacing: 0.05em; }
+        .pp-metrica strong { font-size: 1.15rem; font-weight: 800; color: #35112E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+        .pp-metrica strong small { font-size: 0.75rem; font-weight: 600; color: #806878; margin-left: 2px; }
+        .pp-metrica > small { font-size: 0.75rem; color: #806878; }
+        .pp-metrica.destaque strong { color: #8A5A00; }
         .pp-badge { margin-left: 0.35rem; background: #E17055; color: #fff; border-radius: 999px; font-size: 0.65rem; padding: 0 6px; }
         @media (max-width: 480px) {
           .pp-resumo { grid-template-columns: 1fr 1fr; }

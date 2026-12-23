@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PiggyBank, LayoutGrid, TableProperties, ChevronLeft, ChevronRight } from 'lucide-react'
+import { LayoutGrid, TableProperties, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useCaixinhas } from '../hooks/useCaixinhas'
 import { useAuthContext } from '../lib/AuthContext'
 import CaixinhaCard from '../components/caixinhas/CaixinhaCard'
@@ -7,6 +7,8 @@ import CaixinhaForm from '../components/caixinhas/CaixinhaForm'
 import MetasInvestimento from '../components/caixinhas/MetasInvestimento'
 import MovimentoForm from '../components/caixinhas/MovimentoForm'
 import Modal from '../components/ui/Modal'
+import Vazio from '../components/ui/Vazio'
+import { soltarMoedas } from '../lib/movimento'
 import type { Caixinha, CaixinhaForm as CaixinhaFormType } from '../types'
 
 type ModalTipo = 'criar' | 'editar' | 'depositar' | 'retirar' | 'rendimento' | null
@@ -51,6 +53,7 @@ export default function CaixinhasPage({ familiaId, meuUid, temFamilia = false }:
     if (!selecionada || !modal) return
     const tipo = modal === 'depositar' ? 'entrada' : modal === 'rendimento' ? 'rendimento' : 'saida'
     await adicionarMovimento(selecionada.id, tipo, dados)
+    if (tipo !== 'saida') soltarMoedas()
     fecharModal()
   }
 
@@ -90,11 +93,10 @@ export default function CaixinhasPage({ familiaId, meuUid, temFamilia = false }:
       {loading ? (
         <div className="estado-vazio">Carregando...</div>
       ) : caixinhas.length === 0 ? (
-        <div className="estado-vazio">
-          <PiggyBank size={48} color="#B2BEC3" />
+        <Vazio>
           <p>Nenhuma caixinha criada</p>
           <button className="btn-criar-vazio" onClick={() => setModal('criar')}>Criar primeira caixinha</button>
-        </div>
+        </Vazio>
       ) : visualizacao === 'metas' ? (
         <MetasInvestimento
           caixinhas={caixinhas}

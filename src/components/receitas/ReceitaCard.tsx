@@ -33,18 +33,18 @@ export default function ReceitaCard({ receita: r, dataNoMes, onEditar, onRemover
       <style>{`
         .recc-card {
           display: flex; align-items: center; gap: 0.85rem;
-          background: #fff; border: 1px solid #F1F2F6; border-radius: 16px;
-          padding: 1rem 1.1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+          background: #fff; border: 1px solid #F6EBDD; border-radius: 16px;
+          padding: 1rem 1.1rem; box-shadow: 0 4px 12px rgba(53,17,46,0.03);
         }
         .recc-icone { width: 44px; height: 44px; border-radius: 12px; background: rgba(39,174,96,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .recc-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-        .recc-nome { font-size: 0.95rem; font-weight: 600; color: #2D3436; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .recc-meta { display: inline-flex; align-items: center; gap: 3px; font-size: 0.76rem; color: #95A5A6; }
-        .recc-valor { font-size: 0.98rem; font-weight: 700; color: #27AE60; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .recc-nome { font-size: 0.95rem; font-weight: 600; color: #35112E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .recc-meta { display: inline-flex; align-items: center; gap: 3px; font-size: 0.76rem; color: #806878; }
+        .recc-valor { font-size: 0.98rem; font-weight: 700; color: #1B7F4B; white-space: nowrap; font-variant-numeric: tabular-nums; }
         .recc-acoes { display: flex; gap: 0.15rem; }
-        .recc-acoes button { background: none; border: none; color: #BDC3C7; cursor: pointer; padding: 0.35rem; border-radius: 6px; display: flex; }
-        .recc-acoes button:hover { color: #C8A45A; background: #F8F9FA; }
-        .recc-acoes button.del:hover { color: #E74C3C; }
+        .recc-acoes button { background: none; border: none; color: #A08A98; cursor: pointer; padding: 0.35rem; border-radius: 6px; display: flex; }
+        .recc-acoes button:hover { color: #8A5A00; background: #FFF9EE; }
+        .recc-acoes button.del:hover { color: #C93B2B; }
         @media (max-width: 480px) { .recc-card { flex-wrap: wrap; } .recc-acoes { margin-left: auto; } }
       `}</style>
     </div>

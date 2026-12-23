@@ -109,40 +109,40 @@ export default function RelatorioCartoes({ despesas, cartoes }: Props) {
         .rc-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
 
         .rc-cartao {
-          background: #F8F9FA; border: 1px solid #F1F2F6;
+          background: #FFF9EE; border: 1px solid #F6EBDD;
           border-radius: 16px; padding: 1rem 1.1rem;
           display: flex; flex-direction: column; gap: 0.75rem; min-width: 0;
         }
         .rc-cartao-header { display: flex; align-items: flex-start; justify-content: space-between; }
         .rc-cartao-info { display: flex; flex-direction: column; gap: 0.2rem; }
-        .rc-cartao-nome { color: #2D3436; font-size: 0.95rem; font-weight: 800; }
-        .rc-cartao-banco { color: #95A5A6; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-        .rc-emoji { color: #BDC3C7; flex-shrink: 0; }
+        .rc-cartao-nome { color: #35112E; font-size: 0.95rem; font-weight: 800; }
+        .rc-cartao-banco { color: #806878; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+        .rc-emoji { color: #A08A98; flex-shrink: 0; }
 
         .rc-valores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
         .rc-val-item { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-        .rc-val-label { color: #95A5A6; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-        .rc-val-num { color: #2D3436; font-size: 0.85rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+        .rc-val-label { color: #806878; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+        .rc-val-num { color: #35112E; font-size: 0.85rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
         .rc-comprometido { color: #E67E22; }
-        .rc-disponivel { color: #27AE60; }
-        .rc-esgotado { color: #E74C3C; }
+        .rc-disponivel { color: #1B7F4B; }
+        .rc-esgotado { color: #C93B2B; }
 
-        .rc-barra-wrap { height: 8px; background: #E0E0E0; border-radius: 4px; overflow: hidden; }
-        .rc-barra-fill { height: 100%; background: #C8A45A; border-radius: 4px; transition: width 0.4s; }
-        .rc-barra-alerta { background: #E74C3C; }
-        .rc-barra-labels { display: flex; justify-content: space-between; color: #95A5A6; font-size: 0.7rem; font-weight: 600; }
+        .rc-barra-wrap { height: 8px; background: #E8D9C6; border-radius: 4px; overflow: hidden; }
+        .rc-barra-fill { height: 100%; background: #F0B93A; border-radius: 4px; transition: width 0.4s; }
+        .rc-barra-alerta { background: #C93B2B; }
+        .rc-barra-labels { display: flex; justify-content: space-between; color: #806878; font-size: 0.7rem; font-weight: 600; }
 
-        .rc-sem-limite { color: #BDC3C7; font-size: 0.8rem; text-align: center; padding: 0.5rem; font-style: italic; }
+        .rc-sem-limite { color: #A08A98; font-size: 0.8rem; text-align: center; padding: 0.5rem; font-style: italic; }
 
         .rc-dias {
           display: flex; align-items: center; gap: 0;
-          background: #fff; border: 1px solid #F1F2F6;
+          background: #fff; border: 1px solid #F6EBDD;
           border-radius: 10px; padding: 0.6rem 0.85rem;
         }
         .rc-dia-item { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; }
-        .rc-dia-sep { width: 1px; background: #F1F2F6; align-self: stretch; margin: 0 0.75rem; }
-        .rc-dia-label { color: #95A5A6; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-        .rc-dia-val { color: #2D3436; font-size: 0.88rem; font-weight: 700; }
+        .rc-dia-sep { width: 1px; background: #F6EBDD; align-self: stretch; margin: 0 0.75rem; }
+        .rc-dia-label { color: #806878; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+        .rc-dia-val { color: #35112E; font-size: 0.88rem; font-weight: 700; }
 
       `}</style>
     </div>

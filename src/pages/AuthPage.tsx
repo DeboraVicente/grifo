@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
+import mascote from '../assets/landing/mascote.webp'
 import { useAuthContext } from '../lib/AuthContext'
 
 interface AuthPageProps {
@@ -33,6 +34,7 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
 
   return (
     <div className="auth-page">
+      <img className="auth-grifo" src={mascote} alt="" width={230} height={248} />
       <div className="auth-card">
         <div className="auth-logo">
           <img src="/favicon.svg" alt="Grifo" className="header-logo" width={32} height={32} />
@@ -80,13 +82,16 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
       <style>{`
         .auth-page {
           min-height: 100vh;
-          /* Degradê suave para um visual premium e leve */
-          background: radial-gradient(circle at top right, #FFFFFF, #F1F2F6);
-          display: flex;
+          background: radial-gradient(circle at 50% max(150px, calc(50% - 330px)), #FF9A82 0 min(38vw, 190px), #0000 calc(min(38vw, 190px) + 1px)), #35112E;
+          display: flex; flex-direction: column;
           align-items: center;
           justify-content: center;
           padding: 1.5rem;
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .auth-grifo { width: min(44vw, 200px); height: auto; margin-bottom: -26px; position: relative; }
+        @media (prefers-reduced-motion: no-preference) {
+          .auth-grifo { animation: grifoPousa .7s cubic-bezier(.2, 1.2, .4, 1); }
+          @keyframes grifoPousa { from { transform: translateY(60px) scale(.9); opacity: 0; } }
         }
 
         .auth-card {
@@ -94,14 +99,14 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
           max-width: 420px;
           background: #FFFFFF;
           /* Sombra profunda e suave em vez de bordas escuras */
-          box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+          box-shadow: 0 20px 60px rgba(53,17,46,0.05);
           border-radius: 24px;
-          padding: 3.5rem 2.5rem;
+          padding: 2.4rem clamp(1.4rem, 6vw, 2.5rem) 1.8rem;
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 0.5rem;
-          border: 1px solid rgba(0,0,0,0.02);
+          border: 1px solid rgba(53,17,46,0.02);
         }
 
         .auth-logo {
@@ -114,16 +119,15 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
         .auth-brand {
           font-size: 2.2rem;
           font-weight: 800;
-          color: #C8A45A;
-          letter-spacing: -0.02em;
-          text-transform: lowercase;
+          color: #35112E;
+          letter-spacing: -0.03em;
         }
 
         .auth-tagline {
-          color: #95A5A6;
+          color: #806878;
           font-size: 1rem;
           font-weight: 500;
-          margin-bottom: 2.5rem;
+          margin-bottom: 1.5rem;
         }
 
         .auth-form {
@@ -140,7 +144,7 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
         }
 
         .field label {
-          color: #2D3436;
+          color: #35112E;
           font-size: 0.75rem;
           font-weight: 700;
           text-transform: uppercase;
@@ -149,10 +153,10 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
         }
 
         .field input {
-          background: #F8F9FA;
-          border: 1px solid #F1F2F6;
+          background: #FFF9EE;
+          border: 1px solid #F6EBDD;
           border-radius: 12px;
-          color: #2D3436;
+          color: #35112E;
           padding: 1rem 1.2rem;
           font-size: 1rem;
           transition: all 0.2s ease;
@@ -165,19 +169,19 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
           position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
           width: 40px; height: 40px; border: none; background: none; border-radius: 10px;
           display: flex; align-items: center; justify-content: center;
-          color: #95A5A6; cursor: pointer;
+          color: #806878; cursor: pointer;
         }
-        .btn-ver-senha:hover { color: #C8A45A; }
-        .senha-dica { color: #95A5A6; font-size: 0.75rem; padding-left: 4px; }
+        .btn-ver-senha:hover { color: #8A5A00; }
+        .senha-dica { color: #806878; font-size: 0.75rem; padding-left: 4px; }
 
         .field input:focus {
-          border-color: #C8A45A;
+          border-color: #F0B93A;
           background: #FFFFFF;
-          box-shadow: 0 0 0 4px rgba(200,164,90,0.1);
+          box-shadow: 0 0 0 4px rgba(240,185,58,0.1);
         }
 
         .auth-error {
-          color: #E74C3C;
+          color: #C93B2B;
           font-size: 0.85rem;
           font-weight: 600;
           text-align: center;
@@ -188,28 +192,28 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
         }
 
         .btn-primary {
-          background: #C8A45A;
-          color: #FFFFFF;
+          background: #F0B93A;
+          color: #35112E;
           border: none;
           border-radius: 14px;
           padding: 1.1rem;
           font-size: 1rem;
           font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 10px 25px rgba(200,164,90,0.3);
+          box-shadow: 0 10px 25px rgba(240,185,58,0.3);
           transition: all 0.3s ease;
           margin-top: 1rem;
         }
 
         .btn-primary:hover {
           transform: translateY(-2px);
-          box-shadow: 0 15px 30px rgba(200,164,90,0.4);
+          box-shadow: 0 15px 30px rgba(240,185,58,0.4);
         }
 
         .btn-primary:active { transform: translateY(0); }
 
         .btn-primary:disabled {
-          background: #D1D8E0;
+          background: #E3D3C4;
           box-shadow: none;
           cursor: not-allowed;
         }
@@ -217,17 +221,17 @@ export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false 
         .auth-toggle {
           background: transparent;
           border: none;
-          color: #95A5A6;
+          color: #806878;
           font-size: 0.9rem;
           font-weight: 600;
           cursor: pointer;
-          margin-top: 2rem;
+          margin-top: 1rem;
           transition: color 0.2s;
         }
 
-        .auth-toggle:hover { color: #C8A45A; }
-        .auth-voltar { color: #95A5A6; font-size: 0.85rem; padding: 0.5rem; }
-        .auth-voltar:hover { color: #C8A45A; }
+        .auth-toggle:hover { color: #8A5A00; }
+        .auth-voltar { color: #806878; font-size: 0.85rem; padding: 0.5rem; }
+        .auth-voltar:hover { color: #8A5A00; }
       `}</style>
     </div>
   )

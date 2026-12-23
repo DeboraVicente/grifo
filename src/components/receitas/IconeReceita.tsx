@@ -6,5 +6,5 @@ const ICONES = { salario: Briefcase, freelance: Laptop, investimento: TrendingUp
 /** Ícone da categoria de receita (equivalente ao CategoryIcon das despesas). */
 export default function IconeReceita({ categoria, size = 18 }: { categoria: CategoriaReceita; size?: number }) {
   const Icone = ICONES[categoria] ?? Coins
-  return <Icone size={size} color="#27AE60" />
+  return <Icone size={size} color="#1B7F4B" />
 }
