@@ -2,7 +2,6 @@ import '@fontsource-variable/rethink-sans'
 import { ArrowRight, CreditCard, Lock, Plus, Users } from 'lucide-react'
 import GrifoMascote from '../components/landing/GrifoMascote'
 import CalculadoraDivisao from '../components/landing/CalculadoraDivisao'
-import telaInicio from '../assets/landing/inicio.webp'
 import telaFamilia from '../assets/landing/familia.webp'
 import telaPrevistos from '../assets/landing/previstos.webp'
 import telaCaixinhas from '../assets/landing/caixinhas.webp'
@@ -26,32 +25,11 @@ const DUVIDAS = [
   { p: 'E se eu quiser sair?', r: 'Você exclui a conta dentro do próprio app, na tela Conta, confirmando com a sua senha.' },
 ]
 
-function Celular({ src, alt, className = '', prioridade = false }: { src: string; alt: string; className?: string; prioridade?: boolean }) {
+function Celular({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   return (
     <div className={`lp-celular ${className}`}>
-      <img src={src} alt={alt} width={640} height={1280} loading={prioridade ? 'eager' : 'lazy'} />
+      <img src={src} alt={alt} width={640} height={1280} loading="lazy" />
     </div>
-  )
-}
-
-/** O tesouro que o grifo guarda: uma pilha de moedas. */
-function Moedas({ quantidade }: { quantidade: number }) {
-  const altura = 62 + quantidade * 40
-  return (
-    <svg className="lp-moedas" viewBox={`0 0 260 ${altura}`} aria-hidden="true">
-      {Array.from({ length: quantidade }, (_, i) => quantidade - 1 - i).map((i) => {
-        const x = 130 + [0, 7, -5, 3, -8, 5][i % 6]
-        const y = 32 + i * 40
-        return (
-          <g key={i}>
-            <path d={`M${x - 118} ${y} v34 a118 28 0 0 0 236 0 v-34 Z`} fill="#D0932A" />
-            <path d={`M${x + 40} ${y + 26} v34 a118 28 0 0 0 78 -26 v-34 Z`} fill="#A9711B" />
-            <ellipse cx={x} cy={y} rx="118" ry="28" fill="#F0B93A" />
-            <ellipse cx={x} cy={y} rx="98" ry="20" fill="none" stroke="#D0932A" strokeWidth="4" />
-          </g>
-        )
-      })}
-    </svg>
   )
 }
 
@@ -62,7 +40,7 @@ export default function LandingPage() {
 
       <header className="lp-topo lp-uva">
         <div className="lp-miolo">
-          <a className="lp-marca" href="#topo"><img src="/favicon.svg" alt="" width={36} height={36} />Grifo</a>
+          <a className="lp-marca" href="#topo"><img src="/favicon.svg" alt="" width={42} height={42} />Grifo</a>
           <nav aria-label="Seções">{LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</nav>
           <a className="lp-entrar" href="#entrar">Entrar</a>
           <a className="lp-btn lp-btn-topo" href="#criar-conta">Criar conta</a>
@@ -83,9 +61,7 @@ export default function LandingPage() {
             </div>
             <div className="lp-palco">
               <div className="lp-disco" />
-              <Celular src={telaInicio} alt="Tela inicial do Grifo com gastos previstos e o fluxo do mês" prioridade />
-              <Moedas quantidade={11} />
-              <GrifoMascote className="lp-mascote" />
+              <GrifoMascote className="lp-mascote" alt="Grifo, criatura com cabeça e asas de águia e corpo de leão, sentado sobre moedas de ouro" />
             </div>
           </div>
         </section>
@@ -159,7 +135,7 @@ export default function LandingPage() {
 
         <section className="lp-fim lp-uva lp-rasgo">
           <div className="lp-miolo">
-            <div className="lp-ninho"><div className="lp-disco" /><Moedas quantidade={2} /><GrifoMascote dormindo className="lp-mascote" /></div>
+            <div className="lp-ninho"><div className="lp-disco" /><GrifoMascote className="lp-mascote" /></div>
             <h2>Comece pela conta de luz</h2>
             <p>Lance um gasto hoje. O resto entra aos poucos.</p>
             <a className="lp-btn" href="#criar-conta">Criar conta grátis <ArrowRight size={18} /></a>
@@ -169,7 +145,7 @@ export default function LandingPage() {
 
       <footer className="lp-rodape lp-uva">
         <div className="lp-miolo">
-          <a className="lp-marca" href="#topo"><img src="/favicon.svg" alt="" width={30} height={30} />Grifo</a>
+          <a className="lp-marca" href="#topo"><img src="/favicon.svg" alt="" width={36} height={36} />Grifo</a>
           <nav aria-label="Rodapé">{LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}<a href="#entrar">Entrar</a></nav>
           <p>Telas reais do app, com dados de demonstração.</p>
         </div>

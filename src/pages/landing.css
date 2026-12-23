@@ -49,14 +49,11 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 /* Abertura */
 .lp-hero { padding-top: 40px; overflow: clip; }
 .lp-hero .lp-texto > p:first-of-type { font-size: 1.25rem; }
-.lp-palco { position: relative; width: min(100%, 520px); height: clamp(440px, 118vw, 640px); }
+.lp-palco { position: relative; width: min(100%, 580px); aspect-ratio: 1; margin-bottom: 40px; }
 .lp-disco { position: absolute; border-radius: 50%; background: var(--coral); }
-.lp-palco .lp-disco { width: 100%; aspect-ratio: 1; left: 0; top: 14%; }
-.lp-palco .lp-celular { position: absolute; left: 7%; top: 25%; width: 56%; transform: rotate(-5deg); }
-.lp-palco .lp-mascote { position: absolute; width: 58%; right: -2%; top: 3%; }
+.lp-palco .lp-disco { inset: 9%; }
+.lp-palco .lp-mascote { position: absolute; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 
-/* A pilha fica presa ao mascote: mesma largura de referência, logo abaixo dos pés */
-.lp-palco .lp-moedas { position: absolute; width: 42%; right: 3%; top: calc(3% + min(100vw - 40px, 520px) * .625); }
 
 .lp-celular { width: min(74vw, 310px); background: #1C0818; border-radius: 40px; padding: 9px; box-shadow: 0 22px 40px rgb(53 17 46 / .28); }
 .lp-celular img { display: block; width: 100%; height: auto; border-radius: 32px; }
@@ -114,9 +111,8 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .lp-fim { text-align: center; padding-block: 88px; }
 .lp-fim .lp-miolo { display: grid; justify-items: center; gap: 20px; }
 .lp-ninho { position: relative; width: min(76vw, 340px); aspect-ratio: 1; margin-bottom: 24px; }
-.lp-ninho .lp-disco { inset: 0; }
-.lp-ninho .lp-mascote { position: absolute; width: 68%; left: 13%; top: -4%; }
-.lp-ninho .lp-moedas { position: absolute; width: 58%; left: 20%; top: 69%; }
+.lp-ninho .lp-disco { inset: 9%; }
+.lp-ninho .lp-mascote { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 
 .lp-rodape { font-size: 1rem; padding-block: 28px calc(32px + env(safe-area-inset-bottom)); }
 .lp-rodape .lp-miolo { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; }
@@ -131,7 +127,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 76px; }
   .lp-inverte .lp-texto { order: 2; }
   .lp-inverte { grid-template-columns: 1fr 1.05fr; }
   .lp-hero { padding-top: 12px; }
-  .lp-palco { height: clamp(520px, calc(100vh - 80px), 700px); }
+  .lp-palco { width: min(100%, 580px, max(440px, calc(100vh - 130px))); }
   .lp-tiras { grid-template-columns: repeat(3, 1fr); }
   .lp-tiras li { padding: 34px 30px 40px; }
   .lp-faq { grid-template-columns: 1fr 1.5fr; }
