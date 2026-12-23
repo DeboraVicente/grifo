@@ -34,19 +34,20 @@ function Celular({ src, alt, className = '', prioridade = false }: { src: string
   )
 }
 
-/** Pilha de moedas onde o mascote pousa. */
-function Moedas() {
+/** O tesouro que o grifo guarda: uma pilha de moedas. */
+function Moedas({ quantidade }: { quantidade: number }) {
+  const altura = 62 + quantidade * 40
   return (
-    <svg className="lp-moedas" viewBox="0 0 160 420" aria-hidden="true">
-      {Array.from({ length: 13 }, (_, i) => 12 - i).map((i) => {
-        const x = 80 + [0, 5, -4, 2, -6, 4][i % 6]
-        const y = 26 + i * 30
+    <svg className="lp-moedas" viewBox={`0 0 260 ${altura}`} aria-hidden="true">
+      {Array.from({ length: quantidade }, (_, i) => quantidade - 1 - i).map((i) => {
+        const x = 130 + [0, 7, -5, 3, -8, 5][i % 6]
+        const y = 32 + i * 40
         return (
           <g key={i}>
-            <path d={`M${x - 70} ${y} v28 a70 20 0 0 0 140 0 v-28 Z`} fill="#D0932A" />
-            <path d={`M${x + 20} ${y + 19} v28 a70 20 0 0 0 50 -19 v-28 Z`} fill="#A9711B" />
-            <ellipse cx={x} cy={y} rx="70" ry="20" fill="#F0B93A" />
-            <ellipse cx={x} cy={y} rx="54" ry="13" fill="none" stroke="#D0932A" strokeWidth="3" />
+            <path d={`M${x - 118} ${y} v34 a118 28 0 0 0 236 0 v-34 Z`} fill="#D0932A" />
+            <path d={`M${x + 40} ${y + 26} v34 a118 28 0 0 0 78 -26 v-34 Z`} fill="#A9711B" />
+            <ellipse cx={x} cy={y} rx="118" ry="28" fill="#F0B93A" />
+            <ellipse cx={x} cy={y} rx="98" ry="20" fill="none" stroke="#D0932A" strokeWidth="4" />
           </g>
         )
       })}
@@ -83,7 +84,7 @@ export default function LandingPage() {
             <div className="lp-palco">
               <div className="lp-disco" />
               <Celular src={telaInicio} alt="Tela inicial do Grifo com gastos previstos e o fluxo do mês" prioridade />
-              <Moedas />
+              <Moedas quantidade={11} />
               <GrifoMascote className="lp-mascote" />
             </div>
           </div>
@@ -158,7 +159,7 @@ export default function LandingPage() {
 
         <section className="lp-fim lp-uva lp-rasgo">
           <div className="lp-miolo">
-            <div className="lp-ninho"><div className="lp-disco" /><GrifoMascote dormindo className="lp-mascote" /></div>
+            <div className="lp-ninho"><div className="lp-disco" /><Moedas quantidade={2} /><GrifoMascote dormindo className="lp-mascote" /></div>
             <h2>Comece pela conta de luz</h2>
             <p>Lance um gasto hoje. O resto entra aos poucos.</p>
             <a className="lp-btn" href="#criar-conta">Criar conta grátis <ArrowRight size={18} /></a>

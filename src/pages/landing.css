@@ -53,10 +53,10 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .lp-disco { position: absolute; border-radius: 50%; background: var(--coral); }
 .lp-palco .lp-disco { width: 100%; aspect-ratio: 1; left: 0; top: 14%; }
 .lp-palco .lp-celular { position: absolute; left: 7%; top: 25%; width: 56%; transform: rotate(-5deg); }
-.lp-palco .lp-mascote { position: absolute; width: 58%; right: -3%; top: 5%; }
+.lp-palco .lp-mascote { position: absolute; width: 58%; right: -2%; top: 3%; }
 
 /* A pilha fica presa ao mascote: mesma largura de referência, logo abaixo dos pés */
-.lp-palco .lp-moedas { position: absolute; width: 31%; right: 10%; top: calc(5% + min(100vw - 40px, 520px) * .665); }
+.lp-palco .lp-moedas { position: absolute; width: 42%; right: 3%; top: calc(3% + min(100vw - 40px, 520px) * .625); }
 
 .lp-celular { width: min(74vw, 310px); background: #1C0818; border-radius: 40px; padding: 9px; box-shadow: 0 22px 40px rgb(53 17 46 / .28); }
 .lp-celular img { display: block; width: 100%; height: auto; border-radius: 32px; }
@@ -111,11 +111,12 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .lp-faq details p { padding: 0 36px 20px 0; max-width: 38em; }
 
 /* Encerramento */
-.lp-fim { text-align: center; padding-block: 72px 88px; }
+.lp-fim { text-align: center; padding-block: 88px; }
 .lp-fim .lp-miolo { display: grid; justify-items: center; gap: 20px; }
-.lp-ninho { position: relative; width: min(76vw, 340px); aspect-ratio: 1; }
+.lp-ninho { position: relative; width: min(76vw, 340px); aspect-ratio: 1; margin-bottom: 24px; }
 .lp-ninho .lp-disco { inset: 0; }
-.lp-ninho .lp-mascote { position: absolute; width: 74%; left: 11%; top: 2%; }
+.lp-ninho .lp-mascote { position: absolute; width: 68%; left: 13%; top: -4%; }
+.lp-ninho .lp-moedas { position: absolute; width: 58%; left: 20%; top: 69%; }
 
 .lp-rodape { font-size: 1rem; padding-block: 28px calc(32px + env(safe-area-inset-bottom)); }
 .lp-rodape .lp-miolo { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; }
