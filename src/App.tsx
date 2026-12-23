@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useMemo } from 'react'
+import { useState, useRef, useEffect, useMemo, lazy, Suspense } from 'react'
 import { Receipt, PiggyBank, BarChart2, TrendingUp, CalendarClock } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useAuthContext } from './lib/AuthContext'
@@ -17,6 +17,9 @@ import { precisaAtencao } from './lib/previstos'
 import { usePerfil } from './hooks/usePerfil'
 import { useFamilia, type ResultadoConvite } from './hooks/useFamilia'
 import type { InfoFamilia } from './types'
+
+// Só quem ainda não entrou baixa a página de apresentação
+const LandingPage = lazy(() => import('./pages/LandingPage'))
 
 type Tab = 'despesas' | 'previstos' | 'caixinhas' | 'conta' | 'relatorios' | 'receitas'
 
@@ -46,6 +49,28 @@ function lerConvite(): { token: string; familiaId: string } | null {
   const familiaId = params.get('familia')
   if (token && familiaId) return { token, familiaId }
   return null
+}
+
+function abertoComoApp(): boolean {
+  return window.matchMedia('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+}
+
+/** Visitante sem login: apresentação, ou direto o formulário em #entrar e #criar-conta. */
+function Visitante({ direto }: { direto: boolean }) {
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const aoMudar = () => {
+      setHash(window.location.hash)
+      if (['#entrar', '#criar-conta'].includes(window.location.hash)) window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    window.addEventListener('hashchange', aoMudar)
+    return () => window.removeEventListener('hashchange', aoMudar)
+  }, [])
+
+  if (hash === '#criar-conta') return <AuthPage key="cadastro" modoInicial="cadastro" mostrarVoltar={!direto} />
+  if (direto || hash === '#entrar') return <AuthPage key="login" mostrarVoltar={!direto} />
+  return <Suspense fallback={null}><LandingPage /></Suspense>
 }
 
 export default function App() {
@@ -126,7 +151,8 @@ export default function App() {
     )
   }
 
-  if (!user) return <AuthPage />
+  // App instalado, convite e atalho vão direto para o login
+  if (!user) return <Visitante direto={abertoComoApp() || !!convitePendente || acaoInicial} />
 
   return (
     <div className="app-container">

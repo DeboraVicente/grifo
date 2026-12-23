@@ -2,9 +2,15 @@ import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { useAuthContext } from '../lib/AuthContext'
 
-export default function AuthPage() {
+interface AuthPageProps {
+  modoInicial?: 'login' | 'cadastro'
+  /** Link para a página de apresentação */
+  mostrarVoltar?: boolean
+}
+
+export default function AuthPage({ modoInicial = 'login', mostrarVoltar = false }: AuthPageProps) {
   const { signIn, signUp, error, setError } = useAuthContext()
-  const [mode, setMode] = useState<'login' | 'cadastro'>('login')
+  const [mode, setMode] = useState<'login' | 'cadastro'>(modoInicial)
   const [loading, setLoading] = useState(false)
   const [form, setForm] = useState({ nome: '', email: '', senha: '' })
   const [mostrarSenha, setMostrarSenha] = useState(false)
@@ -68,6 +74,7 @@ export default function AuthPage() {
         <button className="auth-toggle" onClick={toggle}>
           {mode === 'login' ? 'Não tem conta? Cadastre-se' : 'Já tem conta? Entre'}
         </button>
+        {mostrarVoltar && <a className="auth-voltar" href="#topo">Conhecer o Grifo</a>}
       </div>
 
       <style>{`
@@ -219,6 +226,8 @@ export default function AuthPage() {
         }
 
         .auth-toggle:hover { color: #C8A45A; }
+        .auth-voltar { color: #95A5A6; font-size: 0.85rem; padding: 0.5rem; }
+        .auth-voltar:hover { color: #C8A45A; }
       `}</style>
     </div>
   )
