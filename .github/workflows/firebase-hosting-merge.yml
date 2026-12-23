@@ -1,0 +1,51 @@
+# Publica o site em produção a cada merge (ou push) no main
+name: Deploy to Firebase Hosting on merge
+on:
+  push:
+    branches: [main]
+  # Permite publicar de novo pela aba Actions, sem precisar de outro commit
+  workflow_dispatch:
+permissions:
+  checks: write
+  contents: read
+# Uma publicação por vez, para uma versão antiga não sobrescrever a nova
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+jobs:
+  build_and_deploy:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    env:
+      VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+      VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+      VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+      VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+      VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+      VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      # Sem estas chaves o build passa, mas o app abre em branco
+      - name: Conferir chaves do Firebase
+        run: |
+          faltando=0
+          for nome in API_KEY AUTH_DOMAIN PROJECT_ID STORAGE_BUCKET MESSAGING_SENDER_ID APP_ID; do
+            chave="VITE_FIREBASE_$nome"
+            if [ -z "${!chave}" ]; then
+              echo "::error::Cadastre o segredo $chave em Settings > Secrets and variables > Actions"
+              faltando=1
+            fi
+          done
+          exit $faltando
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GRIFO_GF }}
+          projectId: grifo-gf
+          channelId: live
